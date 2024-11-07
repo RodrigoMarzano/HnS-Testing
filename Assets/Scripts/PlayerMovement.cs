@@ -6,7 +6,7 @@ using UnityEngine.Events;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private LayerMask environmnet;
+    [SerializeField] private LayerMask environmnetLayer;
     [SerializeField] private Transform orientation;
 
     [Header("Attributes")]
@@ -75,9 +75,9 @@ public class PlayerMovement : MonoBehaviour
     private void GroundCheck()
     {
         if(poweredUp)
-            grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f * powerUpScaleFactor + 0.2f, environmnet);
+            grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f * powerUpScaleFactor + 0.2f, environmnetLayer);
         else
-            grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, environmnet);
+            grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, environmnetLayer);
         if (grounded)
             rb.drag = groundDrag;
         else rb.drag = 0;
