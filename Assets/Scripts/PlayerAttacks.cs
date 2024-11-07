@@ -24,6 +24,7 @@ public class PlayerAttacks : MonoBehaviour
 
     private void AttackHandler()
     {
+
         if (Input.GetMouseButtonDown(0))
         {
             if (!AnimatorState())
