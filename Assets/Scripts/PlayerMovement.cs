@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -40,10 +41,11 @@ public class PlayerMovement : MonoBehaviour
     private float timer = 0;
 
     //movement vars
+    [NonSerialized] public float horizontalInput;
+    [NonSerialized] public float verticalInput;
     private float playerHeight;
-    private float horizontalInput;
-    private float verticalInput;
-    private Vector3 moveDirection;   
+    private Vector3 moveDirection;
+
 
     //powerUp vars
     private bool poweredUp = false;
@@ -64,11 +66,11 @@ public class PlayerMovement : MonoBehaviour
         ResetDoubleJump();
         Inputs();
         SpeedControl();
+        JumpSpeedControl();
         DisplayDebug();
     }
     private void FixedUpdate()
     {
-        JumpSpeedControl();
         MovePlayer();
     }
     #region General
@@ -207,20 +209,18 @@ public class PlayerMovement : MonoBehaviour
         }
     }
     #endregion
-
     private void DisplayDebug()
     {
         debugTime += Time.deltaTime;
-        if (true)
-        {
-            //if (doubleJump) Debug.Log("si");
-            //Vector3 jumpVel = new(0f, rb.velocity.y, 0f);
-            //Vector3 flatVel = new(rb.velocity.x, 0f, rb.velocity.z);
-            //Debug.Log("vector    " + rb.velocity);
-            //Debug.Log("flatvel    " + flatVel.magnitude);
-            //Debug.Log("jumpVel    " + jumpVel.y);
-            //Debug.Log("vectormag    " + rb.velocity.magnitude);
-            debugTime = 0;
-        }
+        //if (doubleJump) Debug.Log("si");
+        //Vector3 jumpVel = new(0f, rb.velocity.y, 0f);
+        //Vector3 flatVel = new(rb.velocity.x, 0f, rb.velocity.z);
+        //Debug.Log("vector    " + rb.velocity);
+        //Debug.Log("flatvel    " + flatVel.magnitude);
+        //Debug.Log("jumpVel    " + jumpVel.y);
+        //Debug.Log("vectormag    " + rb.velocity.magnitude);
+        //Debug.Log(horizontalInput);
+        //Debug.Log(verticalInput);
+        debugTime = 0;
     }
 }

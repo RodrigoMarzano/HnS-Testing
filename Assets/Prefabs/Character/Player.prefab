@@ -1200,6 +1200,7 @@ GameObject:
   - component: {fileID: 2457719312999016668}
   - component: {fileID: 4295449122571534418}
   - component: {fileID: 5380270480570490316}
+  - component: {fileID: 5730391695755678057}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -1281,7 +1282,7 @@ MonoBehaviour:
     m_Bits: 64
   orientation: {fileID: 6316396420440542347}
   groundDrag: 8
-  moveSpeed: 10
+  moveSpeed: 5
   jumpForce: 10
   jumpCoolDown: 0.25
   airMultiplier: 0.6
@@ -1290,6 +1291,18 @@ MonoBehaviour:
   powerUpScaleFactor: 1.75
   powerUpTime: 10
   jumpKey: 32
+--- !u!114 &5730391695755678057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3754081081889773208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6199a93b73663745accbbae2b06e5a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3771942566044588497
 GameObject:
   m_ObjectHideFlags: 0
@@ -1332,7 +1345,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7681040971272037846}
   - component: {fileID: 262316850802082626}
-  - component: {fileID: 8482655566582579845}
+  - component: {fileID: 6334562955095055132}
   m_Layer: 7
   m_Name: Player Visuals
   m_TagString: Player
@@ -1368,7 +1381,7 @@ Animator:
   m_GameObject: {fileID: 3791542569853905661}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 659c7284dc1e16a4bbbf3d746380383e, type: 3}
-  m_Controller: {fileID: 9100000, guid: 44c0c2cb4b94999408993ce1492c92c2, type: 2}
+  m_Controller: {fileID: 9100000, guid: 09501581f48c5b34899e525dd061b4c9, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
@@ -1379,8 +1392,8 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!65 &8482655566582579845
-BoxCollider:
+--- !u!136 &6334562955095055132
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1397,9 +1410,11 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.4202883, y: 1.8718708, z: 1}
-  m_Center: {x: 0, y: 0.9533416, z: 0}
+  serializedVersion: 2
+  m_Radius: 0.4
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!1 &3808457859063904248
 GameObject:
   m_ObjectHideFlags: 0
