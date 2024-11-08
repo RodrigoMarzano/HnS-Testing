@@ -9,7 +9,6 @@ public class ThirdPersonCamera : MonoBehaviour
     [SerializeField] private Transform orientation;
     [SerializeField] private Transform player;
     [SerializeField] private Transform playerGFX;
-    [SerializeField] private Rigidbody rb;
 
     [Header("Attributes")]
     [SerializeField] private float rotationSpeed;
