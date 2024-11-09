@@ -30,9 +30,9 @@ public class PlayerMovement : MonoBehaviour
 
  
     //general vars
-    private Rigidbody rb;
     private Transform tf;
-    private bool grounded;
+    [NonSerialized] public Rigidbody rb;
+    [NonSerialized] public bool grounded;
 
     //jump vars
     private bool readyToJump = true;
@@ -41,11 +41,11 @@ public class PlayerMovement : MonoBehaviour
     private float timer = 0;
 
     //movement vars
-    [NonSerialized] public float horizontalInput;
-    [NonSerialized] public float verticalInput;
-    private float playerHeight;
+    [NonSerialized] public Vector2 movement;
     private Vector3 moveDirection;
 
+    //animation vars
+    [NonSerialized] public bool isDoubleJumping = false;
 
     //powerUp vars
     private bool poweredUp = false;
@@ -57,7 +57,6 @@ public class PlayerMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         tf = GetComponent<Transform>();
-        playerHeight = tf.position.y;
         rb.freezeRotation = true;
     }
     private void Update()
@@ -76,19 +75,18 @@ public class PlayerMovement : MonoBehaviour
     #region General
     private void GroundCheck()
     {
-        if(poweredUp)
-            grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f * powerUpScaleFactor + 0.2f, environmnetLayer);
+        if (poweredUp)
+            grounded = Physics.Raycast(transform.position, Vector3.down, transform.position.y * 0.5f * powerUpScaleFactor + 0.2f, environmnetLayer);
         else
-            grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, environmnetLayer);
+            grounded = Physics.Raycast(transform.position, Vector3.down, transform.position.y * 0.5f + 0.2f, environmnetLayer);
         if (grounded)
             rb.drag = groundDrag;
         else rb.drag = 0;
     }
     private void Inputs()
     {
-        horizontalInput = Input.GetAxisRaw("Horizontal");
-        verticalInput = Input.GetAxisRaw("Vertical");
-        if (Input.GetKey(jumpKey))
+        movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+        if (Input.GetKeyDown(jumpKey))
         {  
             if (readyToJump && grounded && canJump)
             {
@@ -99,6 +97,7 @@ public class PlayerMovement : MonoBehaviour
             else if (doubleJump)
             {
                 Jump();
+                isDoubleJumping = true;
                 doubleJump = false;
             }
         }
@@ -116,13 +115,13 @@ public class PlayerMovement : MonoBehaviour
     private void ResetJump()
     {
         readyToJump = true;
-        doubleJump = true;
     }
     private void ResetDoubleJump()
     {
         if (grounded)
         {
             doubleJump = true;
+            isDoubleJumping = false;
         }
     }
     private void JumpSpeedControl()
@@ -146,7 +145,7 @@ public class PlayerMovement : MonoBehaviour
     #region Movement
     private void MovePlayer()
     {   
-        moveDirection = orientation.forward * verticalInput + orientation.right * horizontalInput;
+        moveDirection = orientation.forward * movement.y + orientation.right * movement.x;
         if (grounded && poweredUp)
             rb.AddForce(10f * moveSpeed * powerUpSpeedFactor * moveDirection.normalized, ForceMode.Force);
         else if (grounded)
@@ -211,6 +210,7 @@ public class PlayerMovement : MonoBehaviour
     #endregion
     private void DisplayDebug()
     {
+
         debugTime += Time.deltaTime;
         //if (doubleJump) Debug.Log("si");
         //Vector3 jumpVel = new(0f, rb.velocity.y, 0f);

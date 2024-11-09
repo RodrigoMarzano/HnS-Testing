@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 332ec5bdd3991714884a1e1e00bebb02
+guid: fabf5098dd22c0649821b4a8f62d2cb2
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable:
@@ -545,8 +545,8 @@ ModelImporter:
       loopTime: 1
       loopBlend: 1
       loopBlendOrientation: 1
-      loopBlendPositionY: 0
-      loopBlendPositionXZ: 0
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
       keepOriginalOrientation: 1
       keepOriginalPositionY: 1
       keepOriginalPositionXZ: 0

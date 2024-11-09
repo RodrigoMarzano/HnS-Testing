@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: fabf5098dd22c0649821b4a8f62d2cb2
+guid: c6089b15232f39d4fa3d4b2b0273d731
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable:
@@ -77,151 +77,151 @@ ModelImporter:
     second: Joint
   - first:
       1: 100048
-    second: LeftArm
+    second: //RootNode
   - first:
       1: 100050
-    second: LeftFoot
+    second: LeftArm
   - first:
       1: 100052
-    second: LeftForeArm
+    second: LeftFoot
   - first:
       1: 100054
-    second: LeftHand
+    second: LeftForeArm
   - first:
       1: 100056
-    second: LeftIndex1
+    second: LeftHand
   - first:
       1: 100058
-    second: LeftIndex2
+    second: LeftIndex1
   - first:
       1: 100060
-    second: LeftIndex3
+    second: LeftIndex2
   - first:
       1: 100062
-    second: LeftLeg
+    second: LeftIndex3
   - first:
       1: 100064
-    second: LeftMiddle1
+    second: LeftLeg
   - first:
       1: 100066
-    second: LeftMiddle2
+    second: LeftMiddle1
   - first:
       1: 100068
-    second: LeftMiddle3
+    second: LeftMiddle2
   - first:
       1: 100070
-    second: LeftPink1
+    second: LeftMiddle3
   - first:
       1: 100072
-    second: LeftPink2
+    second: LeftPink1
   - first:
       1: 100074
-    second: LeftPink3
+    second: LeftPink2
   - first:
       1: 100076
-    second: LeftRing1
+    second: LeftPink3
   - first:
       1: 100078
-    second: LeftRing2
+    second: LeftRing1
   - first:
       1: 100080
-    second: LeftRing3
+    second: LeftRing2
   - first:
       1: 100082
-    second: LeftShoulder
+    second: LeftRing3
   - first:
       1: 100084
-    second: LeftThumb1
+    second: LeftShoulder
   - first:
       1: 100086
-    second: LeftThumb2
+    second: LeftThumb1
   - first:
       1: 100088
-    second: LeftThumb3
+    second: LeftThumb2
   - first:
       1: 100090
-    second: LeftToe
+    second: LeftThumb3
   - first:
       1: 100092
-    second: LeftUpLeg
+    second: LeftToe
   - first:
       1: 100094
-    second: Neck
+    second: LeftUpLeg
   - first:
       1: 100096
-    second: Pelvis
+    second: Neck
   - first:
       1: 100098
-    second: RightArm
+    second: Pelvis
   - first:
       1: 100100
-    second: RightFoot
+    second: RightArm
   - first:
       1: 100102
-    second: RightForeArm
+    second: RightFoot
   - first:
       1: 100104
-    second: RightHand
+    second: RightForeArm
   - first:
       1: 100106
-    second: RightIndex1
+    second: RightHand
   - first:
       1: 100108
-    second: RightIndex2
+    second: RightIndex1
   - first:
       1: 100110
-    second: RightIndex3
+    second: RightIndex2
   - first:
       1: 100112
-    second: RightLeg
+    second: RightIndex3
   - first:
       1: 100114
-    second: RightMiddle1
+    second: RightLeg
   - first:
       1: 100116
-    second: RightMiddle2
+    second: RightMiddle1
   - first:
       1: 100118
-    second: RightMiddle3
+    second: RightMiddle2
   - first:
       1: 100120
-    second: RightPinky1
+    second: RightMiddle3
   - first:
       1: 100122
-    second: RightPinky2
+    second: RightPinky1
   - first:
       1: 100124
-    second: RightPinky3
+    second: RightPinky2
   - first:
       1: 100126
-    second: RightRing1
+    second: RightPinky3
   - first:
       1: 100128
-    second: RightRing2
+    second: RightRing1
   - first:
       1: 100130
-    second: RightRing3
+    second: RightRing2
   - first:
       1: 100132
-    second: RightShoulder
+    second: RightRing3
   - first:
       1: 100134
-    second: RightThumb1
+    second: RightShoulder
   - first:
       1: 100136
-    second: RightThumb2
+    second: RightThumb1
   - first:
       1: 100138
-    second: RightThumb3
+    second: RightThumb2
   - first:
       1: 100140
-    second: RightToe
+    second: RightThumb3
   - first:
       1: 100142
-    second: RightUpLeg
+    second: RightToe
   - first:
       1: 100144
-    second: //RootNode
+    second: RightUpLeg
   - first:
       1: 100146
     second: Spine
@@ -305,151 +305,151 @@ ModelImporter:
     second: Joint
   - first:
       4: 400048
-    second: LeftArm
+    second: //RootNode
   - first:
       4: 400050
-    second: LeftFoot
+    second: LeftArm
   - first:
       4: 400052
-    second: LeftForeArm
+    second: LeftFoot
   - first:
       4: 400054
-    second: LeftHand
+    second: LeftForeArm
   - first:
       4: 400056
-    second: LeftIndex1
+    second: LeftHand
   - first:
       4: 400058
-    second: LeftIndex2
+    second: LeftIndex1
   - first:
       4: 400060
-    second: LeftIndex3
+    second: LeftIndex2
   - first:
       4: 400062
-    second: LeftLeg
+    second: LeftIndex3
   - first:
       4: 400064
-    second: LeftMiddle1
+    second: LeftLeg
   - first:
       4: 400066
-    second: LeftMiddle2
+    second: LeftMiddle1
   - first:
       4: 400068
-    second: LeftMiddle3
+    second: LeftMiddle2
   - first:
       4: 400070
-    second: LeftPink1
+    second: LeftMiddle3
   - first:
       4: 400072
-    second: LeftPink2
+    second: LeftPink1
   - first:
       4: 400074
-    second: LeftPink3
+    second: LeftPink2
   - first:
       4: 400076
-    second: LeftRing1
+    second: LeftPink3
   - first:
       4: 400078
-    second: LeftRing2
+    second: LeftRing1
   - first:
       4: 400080
-    second: LeftRing3
+    second: LeftRing2
   - first:
       4: 400082
-    second: LeftShoulder
+    second: LeftRing3
   - first:
       4: 400084
-    second: LeftThumb1
+    second: LeftShoulder
   - first:
       4: 400086
-    second: LeftThumb2
+    second: LeftThumb1
   - first:
       4: 400088
-    second: LeftThumb3
+    second: LeftThumb2
   - first:
       4: 400090
-    second: LeftToe
+    second: LeftThumb3
   - first:
       4: 400092
-    second: LeftUpLeg
+    second: LeftToe
   - first:
       4: 400094
-    second: Neck
+    second: LeftUpLeg
   - first:
       4: 400096
-    second: Pelvis
+    second: Neck
   - first:
       4: 400098
-    second: RightArm
+    second: Pelvis
   - first:
       4: 400100
-    second: RightFoot
+    second: RightArm
   - first:
       4: 400102
-    second: RightForeArm
+    second: RightFoot
   - first:
       4: 400104
-    second: RightHand
+    second: RightForeArm
   - first:
       4: 400106
-    second: RightIndex1
+    second: RightHand
   - first:
       4: 400108
-    second: RightIndex2
+    second: RightIndex1
   - first:
       4: 400110
-    second: RightIndex3
+    second: RightIndex2
   - first:
       4: 400112
-    second: RightLeg
+    second: RightIndex3
   - first:
       4: 400114
-    second: RightMiddle1
+    second: RightLeg
   - first:
       4: 400116
-    second: RightMiddle2
+    second: RightMiddle1
   - first:
       4: 400118
-    second: RightMiddle3
+    second: RightMiddle2
   - first:
       4: 400120
-    second: RightPinky1
+    second: RightMiddle3
   - first:
       4: 400122
-    second: RightPinky2
+    second: RightPinky1
   - first:
       4: 400124
-    second: RightPinky3
+    second: RightPinky2
   - first:
       4: 400126
-    second: RightRing1
+    second: RightPinky3
   - first:
       4: 400128
-    second: RightRing2
+    second: RightRing1
   - first:
       4: 400130
-    second: RightRing3
+    second: RightRing2
   - first:
       4: 400132
-    second: RightShoulder
+    second: RightRing3
   - first:
       4: 400134
-    second: RightThumb1
+    second: RightShoulder
   - first:
       4: 400136
-    second: RightThumb2
+    second: RightThumb1
   - first:
       4: 400138
-    second: RightThumb3
+    second: RightThumb2
   - first:
       4: 400140
-    second: RightToe
+    second: RightThumb3
   - first:
       4: 400142
-    second: RightUpLeg
+    second: RightToe
   - first:
       4: 400144
-    second: //RootNode
+    second: RightUpLeg
   - first:
       4: 400146
     second: Spine
@@ -479,7 +479,7 @@ ModelImporter:
     second: Sword_Hold
   - first:
       74: 7400000
-    second: Run_Inplace
+    second: Double_Jump
   - first:
       95: 9500000
     second: //RootNode
@@ -515,9 +515,15 @@ ModelImporter:
     removeConstantScaleCurves: 0
     motionNodeName: 
     rigImportErrors: 
-    rigImportWarnings: 
+    rigImportWarnings: "Copied Avatar Rig Configuration mis-match. Inbetween bone
+      rotation in copied configuration does not match rotation in animation file:\n\t'Chest'
+      : rotation error = 13.297444 deg\n"
     animationImportErrors: 
-    animationImportWarnings: 
+    animationImportWarnings: "\nClip 'Take 001' has import animation warnings that
+      might lower retargeting quality:\nNote: Activate translation DOF on avatar
+      to improve retargeting quality.\n\t'Chest' has translation animation that will
+      be discarded.\n\t'Chest' is inbetween humanoid transforms and has rotation
+      animation that will be discarded.\n"
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
@@ -531,25 +537,25 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Run_Inplace
+      name: Double_Jump
       takeName: Take 001
       internalID: 0
       firstFrame: 0
-      lastFrame: 36
+      lastFrame: 51
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
       cycleOffset: 0
       loop: 0
       hasAdditiveReferencePose: 0
-      loopTime: 1
-      loopBlend: 1
+      loopTime: 0
+      loopBlend: 0
       loopBlendOrientation: 1
       loopBlendPositionY: 1
       loopBlendPositionXZ: 1
       keepOriginalOrientation: 1
       keepOriginalPositionY: 1
-      keepOriginalPositionXZ: 0
+      keepOriginalPositionXZ: 1
       heightFromFeet: 0
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
