@@ -9,11 +9,13 @@ public class PlayerAnimations : AnimatorBrain
 
     [Header("Attributes")]
     [SerializeField] private float comboResetTime = 2f;
-   
+    [SerializeField] private float postComboCooldown = 1f;
+
     private PlayerMovement playerMovement;
     private int comboStep = 0;
     private bool bufferedInput = false;
     private bool canContinue = true;
+    private bool comboOnCooldown = false;
     private float lastAttackTime;
     private readonly Animations[] deathAnimations = {
         Animations.DEATH_1,
@@ -24,6 +26,13 @@ public class PlayerAnimations : AnimatorBrain
         Animations.HURT_1,
         Animations.HURT_2,
         Animations.HURT_3,
+    };
+    private readonly Animations[] attackAnimations = {
+        Animations.LIGHT_ATK_1,
+        Animations.LIGHT_ATK_2,
+        Animations.LIGHT_ATK_3,
+        Animations.LIGHT_ATK_4,
+        Animations.LIGHT_ATK_5
     };
     private void Awake()
     {
@@ -62,73 +71,63 @@ public class PlayerAnimations : AnimatorBrain
     private void CheckAttack()
     {
         ComboReset();
-        if (ReadyToAttack())
+
+        if (ReadyToAttack() && !comboOnCooldown)
         {
-            if (!bufferedInput)
-            {
-                bufferedInput = true;
-            }
-            else
-            {
-                ComboHandler();
-            }
+            bufferedInput = true;
         }
 
-        if (bufferedInput)
+        if (bufferedInput && CanAdvanceCombo())
         {
             bufferedInput = false;
             ComboHandler();
         }
     }
+
     #region Combos Code
     private bool ReadyToAttack()
     {
-        return (Input.GetKeyDown(PlayerAttacks.attackKey) && canContinue);
+        return Input.GetKeyDown(PlayerAttacks.attackKey) && canContinue;
     }
+
+    private bool CanAdvanceCombo()
+    {
+        var stateInfo = GetComponent<Animator>().GetCurrentAnimatorStateInfo(0);
+        return notAttacking || (stateInfo.normalizedTime >= 0.75f && stateInfo.IsName(attackAnimations[comboStep - 1].ToString()));
+    }
+
     private void ComboHandler()
     {
         lastAttackTime = Time.time;
-        if (notAttacking)
-        {
-            comboStep++;
-            notAttacking = false;
-        }
-        comboStep = Mathf.Clamp(comboStep, 1, 6);
-        if (comboStep == 1) Play(Animations.LIGHT_ATK_1, true, false);
-        else if (comboStep == 2) Play(Animations.LIGHT_ATK_2, true, false);
-        else if (comboStep == 3) Play(Animations.LIGHT_ATK_3, true, false);
-        else if (comboStep == 4) Play(Animations.LIGHT_ATK_4, true, false);
-        else if (comboStep == 5) Play(Animations.LIGHT_ATK_5, true, false);
-        else DefaultAnimation(0);
+        comboStep = Mathf.Clamp(comboStep + 1, 1, attackAnimations.Length);
+        Play(attackAnimations[comboStep - 1], true, false);
+        notAttacking = false;
     }
+
     private void ComboReset()
     {
-        if (comboStep == 5)
+        if (Time.time - lastAttackTime > comboResetTime || comboStep >= attackAnimations.Length)
         {
-            StartCoroutine(CanConitnue());
-        }
-        if (Time.time - lastAttackTime > comboResetTime)
-        {
-            ResetValues();
+            StartCoroutine(ResetComboAfterDelay());
         }
     }
-    private void ResetValues()
+
+    private IEnumerator ResetComboAfterDelay()
     {
+        yield return new WaitForSeconds(0.1f);
         comboStep = 0;
-    }
-    private IEnumerator CanConitnue()
-    {
-        canContinue = false;
-        yield return new WaitForSeconds(comboResetTime);
-        ResetValues();
         canContinue = true;
+        notAttacking = true;
+        comboOnCooldown = true;
+        yield return new WaitForSeconds(postComboCooldown);
+        comboOnCooldown = false;
     }
     #endregion
     private void CheckMovement()
     {
         if (!playerMovement.grounded && !playerMovement.isDoubleJumping) Play(Animations.JUMP, false, false);
         else if (playerMovement.isDoubleJumping && playerMovement.rb.velocity.y >= 0) Play(Animations.DOUBLE_JUMP, false, false);
-        else if (playerMovement.rb.velocity.y < 0) Play(Animations.FALL, false, false);
+        else if (playerMovement.rb.velocity.y < - 0.2f) Play(Animations.FALL, false, false);
         else if (playerMovement.movement != Vector2.zero) Play(Animations.RUN, false, false);
         else  Play(Animations.IDLE, false, false);
     }

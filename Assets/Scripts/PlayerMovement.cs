@@ -81,7 +81,7 @@ public class PlayerMovement : MonoBehaviour
             if (poweredUp)
                 grounded = Physics.Raycast(transform.position, Vector3.down, transform.position.y * 0.5f * powerUpScaleFactor + 0.2f, environmnetLayer);
             else
-                grounded = Physics.Raycast(transform.position, Vector3.down, transform.position.y * 0.5f + 0.1f, environmnetLayer);
+                grounded = Physics.Raycast(transform.position + Vector3.up * .1f, Vector3.down, 0.2f, environmnetLayer);
             if (grounded)
                 rb.drag = groundDrag;
             else rb.drag = 0;
