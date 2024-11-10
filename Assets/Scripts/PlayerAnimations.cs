@@ -36,14 +36,11 @@ public class PlayerAnimations : AnimatorBrain
     }
     private void Update()
     {
-        Debug.Log("combo Step "+comboStep);
-        Debug.Log("not Attacking "+notAttacking);
-        Debug.Log("buffered Input "+bufferedInput);
-        Debug.Log("last Attack Time " +lastAttackTime);
         CheckDeath();
         CheckHurt();
         CheckAttack();
         CheckMovement();
+        //DisplayDebug();
     }
 
     private void CheckDeath()
@@ -138,5 +135,12 @@ public class PlayerAnimations : AnimatorBrain
     private void DefaultAnimation(int layer)
     {
         CheckMovement();
+    }
+    private void DisplayDebug()
+    {
+        Debug.Log("combo Step " + comboStep);
+        Debug.Log("not Attacking " + notAttacking);
+        Debug.Log("buffered Input " + bufferedInput);
+        Debug.Log("last Attack Time " + lastAttackTime);
     }
 }

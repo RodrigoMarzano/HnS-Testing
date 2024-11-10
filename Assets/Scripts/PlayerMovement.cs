@@ -38,6 +38,7 @@ public class PlayerMovement : MonoBehaviour
     private bool readyToJump = true;
     private bool canJump = false;
     private bool doubleJump = true;
+    private bool ableToGroundCheck = true;
     private float timer = 0;
 
     //movement vars
@@ -75,13 +76,22 @@ public class PlayerMovement : MonoBehaviour
     #region General
     private void GroundCheck()
     {
-        if (poweredUp)
-            grounded = Physics.Raycast(transform.position, Vector3.down, transform.position.y * 0.5f * powerUpScaleFactor + 0.2f, environmnetLayer);
-        else
-            grounded = Physics.Raycast(transform.position, Vector3.down, transform.position.y * 0.5f + 0.2f, environmnetLayer);
-        if (grounded)
-            rb.drag = groundDrag;
-        else rb.drag = 0;
+        if (ableToGroundCheck)
+        {
+            if (poweredUp)
+                grounded = Physics.Raycast(transform.position, Vector3.down, transform.position.y * 0.5f * powerUpScaleFactor + 0.2f, environmnetLayer);
+            else
+                grounded = Physics.Raycast(transform.position, Vector3.down, transform.position.y * 0.5f + 0.1f, environmnetLayer);
+            if (grounded)
+                rb.drag = groundDrag;
+            else rb.drag = 0;
+        }
+    }
+    private IEnumerator GroundReset()
+    {
+        ableToGroundCheck = false;
+        yield return new WaitForSeconds(.1f);
+        ableToGroundCheck = true;
     }
     private void Inputs()
     {
@@ -90,6 +100,7 @@ public class PlayerMovement : MonoBehaviour
         {  
             if (readyToJump && grounded && canJump)
             {
+                StartCoroutine(GroundReset());
                 Jump();
                 readyToJump = false;
                 Invoke(nameof(ResetJump), jumpCoolDown);
@@ -212,6 +223,7 @@ public class PlayerMovement : MonoBehaviour
     {
 
         debugTime += Time.deltaTime;
+        Debug.Log("Grounded "+grounded);
         //if (doubleJump) Debug.Log("si");
         //Vector3 jumpVel = new(0f, rb.velocity.y, 0f);
         //Vector3 flatVel = new(rb.velocity.x, 0f, rb.velocity.z);
