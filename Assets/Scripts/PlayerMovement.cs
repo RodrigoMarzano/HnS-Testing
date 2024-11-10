@@ -12,7 +12,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Attributes")]
     [SerializeField] private float groundDrag;
-    [SerializeField] private float moveSpeed;
+    public float moveSpeed;
 
     [Header("Jump Attributes")]
     [SerializeField] private float jumpForce;
@@ -67,7 +67,7 @@ public class PlayerMovement : MonoBehaviour
         Inputs();
         SpeedControl();
         JumpSpeedControl();
-        DisplayDebug();
+        //DisplayDebug();
     }
     private void FixedUpdate()
     {
@@ -207,17 +207,17 @@ public class PlayerMovement : MonoBehaviour
         poweredUp = false;
         tf.localScale = new Vector3(_originalScale.x, _originalScale.y, _originalScale.z);
     }
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.CompareTag("PowerUp"))
-        {
-            if (!poweredUp)
-            {
-                other.gameObject.SetActive(false);
-                StartCoroutine(PowerUp());
-            }
-        }
-    }
+    //private void OnTriggerEnter(Collider other)
+    //{
+    //    if (other.gameObject.CompareTag("PowerUp"))
+    //    {
+    //        if (!poweredUp)
+    //        {
+    //            other.gameObject.SetActive(false);
+    //            StartCoroutine(PowerUp());
+    //        }
+    //    }
+    //}
     #endregion
     private void DisplayDebug()
     {

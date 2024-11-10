@@ -1,9 +1,62 @@
 using System.Collections;
+using System.Runtime.CompilerServices;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerAttacks : MonoBehaviour
 {
-    public static KeyCode attackKey = KeyCode.Mouse0;
-    
-    //Here will be the code to handle the attack damages and colitions
+    [Header("References")]
+    [SerializeField] private LayerMask Enemies;
+    [SerializeField] private Transform player;
+
+    [Header("Attributes")]
+    public KeyCode attackKey = KeyCode.Mouse0;
+    [SerializeField] int attackDamage = 10;
+
+    //targeting vars
+    private Transform closestColider;
+    private PlayerMovement playerMovement;
+    private Collider[] colliders;
+
+    private void Start()
+    {
+        playerMovement = GetComponent<PlayerMovement>();
+    }
+    private void Update()
+    {
+        Inputs();
+    }
+
+    private void Inputs()
+    {
+        if (Input.GetKeyDown(attackKey))
+        {
+           
+        }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Enemy"))
+        {
+            other.gameObject.GetComponent<EnemyParent>().TakeDamage(attackDamage);
+        }
+    }
+    public void Targeting()
+    {
+        colliders = Physics.OverlapSphere((player.position + new Vector3(0, .5f, 0)), 2f, Enemies);
+        if (colliders != null)
+        {
+            foreach (Collider collider in colliders)
+            {
+                if ((collider.transform.position - player.position).magnitude < (closestColider.position - player.position).magnitude)
+                {
+                    closestColider.position = collider.transform.position;
+                }
+            }
+            transform.LookAt(closestColider);
+            transform.Translate(playerMovement.moveSpeed / 2 * Time.deltaTime * Vector3.forward);
+        }
+        else
+            colliders = null;
+    }
 }

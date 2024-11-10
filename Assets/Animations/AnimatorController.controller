@@ -392,7 +392,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 841aaa00e7d07e7439e651b0558998d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animation: 16
+  animation: 14
   lockLayer: 1
   crossfade: 0.2
   cancel: 0
@@ -898,7 +898,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 841aaa00e7d07e7439e651b0558998d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animation: 16
+  animation: 15
   lockLayer: 1
   crossfade: 0.2
   cancel: 0
@@ -990,7 +990,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 841aaa00e7d07e7439e651b0558998d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animation: 16
+  animation: 13
   lockLayer: 1
   crossfade: 0.2
   cancel: 0

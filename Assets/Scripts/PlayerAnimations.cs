@@ -12,9 +12,9 @@ public class PlayerAnimations : AnimatorBrain
     [SerializeField] private float postComboCooldown = 1f;
 
     private PlayerMovement playerMovement;
+    private BoxCollider boxCollider;
     private int comboStep = 0;
     private bool bufferedInput = false;
-    private bool canContinue = true;
     private bool comboOnCooldown = false;
     private float lastAttackTime;
     private readonly Animations[] deathAnimations = {
@@ -38,6 +38,7 @@ public class PlayerAnimations : AnimatorBrain
     {
         instance = this;
         playerMovement = GetComponent<PlayerMovement>();
+        boxCollider = GameObject.FindGameObjectWithTag("Blade").GetComponent<BoxCollider>();
     }
     private void Start()
     {
@@ -87,7 +88,7 @@ public class PlayerAnimations : AnimatorBrain
     #region Combos Code
     private bool ReadyToAttack()
     {
-        return Input.GetKeyDown(PlayerAttacks.attackKey) && canContinue;
+        return Input.GetKeyDown(GetComponent<PlayerAttacks>().attackKey);
     }
 
     private bool CanAdvanceCombo()
@@ -116,7 +117,6 @@ public class PlayerAnimations : AnimatorBrain
     {
         yield return new WaitForSeconds(0.1f);
         comboStep = 0;
-        canContinue = true;
         notAttacking = true;
         comboOnCooldown = true;
         yield return new WaitForSeconds(postComboCooldown);

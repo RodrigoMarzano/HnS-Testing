@@ -329,6 +329,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4879844147476284983}
+  - component: {fileID: 5840228844872117737}
   m_Layer: 7
   m_Name: BladeR_Bone
   m_TagString: Untagged
@@ -351,6 +352,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6227106314728385534}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &5840228844872117737
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1426673684732275573}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  m_LayerOverridePriority: 2
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.11154219, y: 0.05, z: 1.1586226}
+  m_Center: {x: 0, y: -0.000000055285536, z: -0.3736252}
 --- !u!1 &1880111705560282373
 GameObject:
   m_ObjectHideFlags: 0
@@ -894,6 +916,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2191778363932339456}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3002166944289233733
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3741543253606651109}
+  - component: {fileID: 1838149698169198255}
+  m_Layer: 0
+  m_Name: NavMesh Modifier Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3741543253606651109
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3002166944289233733}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 20.421087, y: -35.690506, z: 31.8488}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3892371019850967764}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1838149698169198255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3002166944289233733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35e95dc5ff2b64380880dd7ac5922847, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Size: {x: 4, y: 3, z: 4}
+  m_Center: {x: 0, y: 1, z: 0}
+  m_Area: 0
+  m_AffectedAgents: ffffffff
 --- !u!1 &3004976974208619373
 GameObject:
   m_ObjectHideFlags: 0
@@ -1197,7 +1267,7 @@ GameObject:
   - component: {fileID: 7610913866380966939}
   m_Layer: 7
   m_Name: BladeR
-  m_TagString: Untagged
+  m_TagString: Blade
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1795,7 +1865,7 @@ GameObject:
   - component: {fileID: 8879195170629074473}
   m_Layer: 7
   m_Name: Player Visuals
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1856,6 +1926,8 @@ GameObject:
   - component: {fileID: 6672621861945353641}
   - component: {fileID: 265544482626967450}
   - component: {fileID: 8935242272673728308}
+  - component: {fileID: 2281178942856036172}
+  - component: {fileID: 2833371706872886929}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -1878,6 +1950,7 @@ Transform:
   m_Children:
   - {fileID: 6016408391717731931}
   - {fileID: 5362463705006428423}
+  - {fileID: 3741543253606651109}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &5042561598121997605
@@ -1946,7 +2019,7 @@ MonoBehaviour:
   orientation: {fileID: 5362463705006428423}
   groundDrag: 8
   moveSpeed: 10
-  jumpForce: 10
+  jumpForce: 15
   jumpCoolDown: 0.25
   airMultiplier: 0.6
   powerUpSpeedFactor: 1.3
@@ -1968,6 +2041,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   notAttacking: 1
   comboResetTime: 2
+  postComboCooldown: 0.5
+--- !u!114 &2281178942856036172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5863131507460134153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f868dc359035f24aab74436de743387, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Enemies:
+    serializedVersion: 2
+    m_Bits: 256
+  player: {fileID: 3892371019850967764}
+  attackKey: 323
+  attackDamage: 10
+--- !u!114 &2833371706872886929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5863131507460134153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08ce102b5d4ec6b44bf859cade9bdf69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 100
 --- !u!1 &6055242086424974217
 GameObject:
   m_ObjectHideFlags: 0
@@ -2910,7 +3015,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5362463705006428423}
   m_Layer: 7
-  m_Name: Orientation
+  m_Name: Player Orientation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
