@@ -177,7 +177,7 @@ MonoBehaviour:
     m_Bits: 128
   playerDistance: 0
   timeBetweenAttacks: 1.5
-  health: 10
+  health: 50
   agent: {fileID: 1718583168154296521}
   environmentLayer:
     serializedVersion: 2

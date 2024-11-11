@@ -332,7 +332,7 @@ GameObject:
   - component: {fileID: 5840228844872117737}
   m_Layer: 7
   m_Name: BladeR_Bone
-  m_TagString: Untagged
+  m_TagString: Blade
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1267,7 +1267,7 @@ GameObject:
   - component: {fileID: 7610913866380966939}
   m_Layer: 7
   m_Name: BladeR
-  m_TagString: Blade
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2039,6 +2039,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 251f07e2ecc2c7b4abe1cdf2423a035c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anim: {fileID: 0}
   notAttacking: 1
   comboResetTime: 2
   postComboCooldown: 0.5

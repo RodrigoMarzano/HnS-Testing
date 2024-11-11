@@ -23,7 +23,7 @@ public abstract class AnimatorBrain : MonoBehaviour
         Animator.StringToHash("DEATH_3"),
     };
 
-    private Animator anim;
+    [HideInInspector]public Animator anim;
     private Animations currentAnimation;
     private bool layerLocked;
     private Action<int> DefaultAnimation;

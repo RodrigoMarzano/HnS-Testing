@@ -17,6 +17,7 @@ public abstract class EnemyParent : MonoBehaviour
     [NonSerialized] public Transform target;
     [NonSerialized] public bool alreadyAttacked = false;
     [NonSerialized] public bool playerInRange;
+    [NonSerialized] public int hitIndex;
 
     public void CheckPlayerDistance()
     {
@@ -35,5 +36,14 @@ public abstract class EnemyParent : MonoBehaviour
     public void DestroyEnemy()
     {
         Destroy(gameObject);
+    }
+    public bool HasBeenHitten(int _hitIndex)
+    {
+        if(_hitIndex > hitIndex)
+        {
+            hitIndex = _hitIndex;
+            return true;
+        }
+        else return false;
     }
 }

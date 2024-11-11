@@ -1,18 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerAnimations : AnimatorBrain
 {
     public static PlayerAnimations instance;
     [HideInInspector] public bool notAttacking;
+    [HideInInspector] public int hitIndex = 0;
 
     [Header("Attributes")]
     [SerializeField] private float comboResetTime = 2f;
     [SerializeField] private float postComboCooldown = 1f;
 
     private PlayerMovement playerMovement;
-    private BoxCollider boxCollider;
+    private BoxCollider swordHitBox;
     private int comboStep = 0;
     private bool bufferedInput = false;
     private bool comboOnCooldown = false;
@@ -38,7 +40,8 @@ public class PlayerAnimations : AnimatorBrain
     {
         instance = this;
         playerMovement = GetComponent<PlayerMovement>();
-        boxCollider = GameObject.FindGameObjectWithTag("Blade").GetComponent<BoxCollider>();
+        swordHitBox = GameObject.FindGameObjectWithTag("Blade").GetComponent<BoxCollider>();
+        swordHitBox.enabled = false;
     }
     private void Start()
     {
@@ -93,7 +96,7 @@ public class PlayerAnimations : AnimatorBrain
 
     private bool CanAdvanceCombo()
     {
-        var stateInfo = GetComponent<Animator>().GetCurrentAnimatorStateInfo(0);
+        var stateInfo = anim.GetCurrentAnimatorStateInfo(0);
         return notAttacking || (stateInfo.normalizedTime >= 0.75f && stateInfo.IsName(attackAnimations[comboStep - 1].ToString()));
     }
 
@@ -102,6 +105,9 @@ public class PlayerAnimations : AnimatorBrain
         lastAttackTime = Time.time;
         comboStep = Mathf.Clamp(comboStep + 1, 1, attackAnimations.Length);
         Play(attackAnimations[comboStep - 1], true, false);
+        hitIndex++;
+        swordHitBox.enabled = true;
+        StartCoroutine(DisableSwordHitBox(anim.GetCurrentAnimatorStateInfo(0).length));
         notAttacking = false;
     }
 
@@ -121,6 +127,11 @@ public class PlayerAnimations : AnimatorBrain
         comboOnCooldown = true;
         yield return new WaitForSeconds(postComboCooldown);
         comboOnCooldown = false;
+    }
+    private IEnumerator DisableSwordHitBox(float _wait)
+    {
+        yield return new WaitForSeconds(_wait);
+        swordHitBox.enabled = false;
     }
     #endregion
     private void CheckMovement()

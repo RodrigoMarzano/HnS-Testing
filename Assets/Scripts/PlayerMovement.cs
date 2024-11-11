@@ -78,10 +78,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (ableToGroundCheck)
         {
-            if (poweredUp)
-                grounded = Physics.Raycast(transform.position, Vector3.down, transform.position.y * 0.5f * powerUpScaleFactor + 0.2f, environmnetLayer);
-            else
-                grounded = Physics.Raycast(transform.position + Vector3.up * .1f, Vector3.down, 0.2f, environmnetLayer);
+            grounded = Physics.Raycast(transform.position + Vector3.up * .1f, Vector3.down, 0.2f, environmnetLayer);
             if (grounded)
                 rb.drag = groundDrag;
             else rb.drag = 0;
@@ -207,17 +204,17 @@ public class PlayerMovement : MonoBehaviour
         poweredUp = false;
         tf.localScale = new Vector3(_originalScale.x, _originalScale.y, _originalScale.z);
     }
-    //private void OnTriggerEnter(Collider other)
-    //{
-    //    if (other.gameObject.CompareTag("PowerUp"))
-    //    {
-    //        if (!poweredUp)
-    //        {
-    //            other.gameObject.SetActive(false);
-    //            StartCoroutine(PowerUp());
-    //        }
-    //    }
-    //}
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("PowerUp"))
+        {
+            if (!poweredUp)
+            {
+                other.gameObject.SetActive(false);
+                StartCoroutine(PowerUp());
+            }
+        }
+    }
     #endregion
     private void DisplayDebug()
     {
