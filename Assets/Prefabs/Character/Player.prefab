@@ -2041,6 +2041,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   anim: {fileID: 0}
   notAttacking: 1
+  hitIndex: 0
   comboResetTime: 2
   postComboCooldown: 0.5
 --- !u!114 &2281178942856036172
