@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -33,6 +34,8 @@ public class PlayerMovement : MonoBehaviour
     private Transform tf;
     [NonSerialized] public Rigidbody rb;
     [NonSerialized] public bool grounded;
+    [NonSerialized] public bool playerDied = false;
+    [NonSerialized] public BoxCollider playerHitBox;
 
     //jump vars
     private bool readyToJump = true;
@@ -56,6 +59,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
+        playerHitBox = GetComponentInChildren<BoxCollider>();
         rb = GetComponent<Rigidbody>();
         tf = GetComponent<Transform>();
         rb.freezeRotation = true;
@@ -67,10 +71,11 @@ public class PlayerMovement : MonoBehaviour
         Inputs();
         SpeedControl();
         JumpSpeedControl();
-        //DisplayDebug();
+        DisplayDebug();
     }
     private void FixedUpdate()
     {
+        if (!playerDied)
         MovePlayer();
     }
     #region General
@@ -78,7 +83,18 @@ public class PlayerMovement : MonoBehaviour
     {
         if (ableToGroundCheck)
         {
-            grounded = Physics.Raycast(transform.position + Vector3.up * .1f, Vector3.down, 0.2f, environmnetLayer);
+            if (Physics.Raycast(transform.position + Vector3.up * .1f, Vector3.down, 0.2f, environmnetLayer) ||
+                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(0, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer) ||
+                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer) ||
+                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, 0), Vector3.down, 0.2f, environmnetLayer) ||
+                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer) ||
+                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(0, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer) ||
+                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer) ||
+                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, 0), Vector3.down, 0.2f, environmnetLayer) ||
+                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer))
+            {
+                grounded = true;
+            } else grounded = false;
             if (grounded)
                 rb.drag = groundDrag;
             else rb.drag = 0;
@@ -220,7 +236,8 @@ public class PlayerMovement : MonoBehaviour
     {
 
         debugTime += Time.deltaTime;
-        Debug.Log("Grounded "+grounded);
+        Debug.Log("size"+ playerHitBox.size);
+        //Debug.Log("Grounded "+grounded);
         //if (doubleJump) Debug.Log("si");
         //Vector3 jumpVel = new(0f, rb.velocity.y, 0f);
         //Vector3 flatVel = new(rb.velocity.x, 0f, rb.velocity.z);

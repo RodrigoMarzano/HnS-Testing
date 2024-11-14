@@ -17,7 +17,6 @@ public class OnExit : StateMachineBehaviour
         IEnumerator Wait()
         {
             yield return new WaitForSeconds(stateInfo.length - crossfade);
-
             if (cancel) yield break;
             PlayerAnimations.instance.notAttacking = true;
             AnimatorBrain target = animator.GetComponent<AnimatorBrain>();

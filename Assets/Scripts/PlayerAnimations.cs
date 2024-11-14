@@ -49,28 +49,20 @@ public class PlayerAnimations : AnimatorBrain
     }
     private void Update()
     {
-        CheckDeath();
-        CheckHurt();
         CheckAttack();
         CheckMovement();
         //DisplayDebug();
     }
 
-    private void CheckDeath()
+    public void PlayDeathAnimation()
     {
-        if (Input.GetKeyDown(KeyCode.LeftShift))
-        {
-            int rand = Random.Range(0, 3);
-            Play(deathAnimations[rand], true, true);
-        } 
+        int rand = Random.Range(0, 3);
+        Play(deathAnimations[rand], true, true);
     }
-    private void CheckHurt()
+    public void PlayHurtAnimation()
     {
-        if (Input.GetKeyDown(KeyCode.LeftControl))
-        {
-            int rand = Random.Range(0, 3);
-            Play(hurtAnimations[rand], true, false);
-        } 
+        int rand = Random.Range(0, 3);
+        Play(hurtAnimations[rand], false, false);
     }
     private void CheckAttack()
     {
@@ -136,9 +128,17 @@ public class PlayerAnimations : AnimatorBrain
     #endregion
     private void CheckMovement()
     {
-        if (!playerMovement.grounded && !playerMovement.isDoubleJumping) Play(Animations.JUMP, false, false);
+        if (!playerMovement.grounded && !playerMovement.isDoubleJumping)
+        {
+            Play(Animations.JUMP, false, false);
+
+        }
         else if (playerMovement.isDoubleJumping && playerMovement.rb.velocity.y >= 0) Play(Animations.DOUBLE_JUMP, false, false);
-        else if (playerMovement.rb.velocity.y < - 0.2f) Play(Animations.FALL, false, false);
+        else if (playerMovement.rb.velocity.y < -0.2f) 
+        {
+            Play(Animations.FALL, false, false);
+
+        } 
         else if (playerMovement.movement != Vector2.zero) Play(Animations.RUN, false, false);
         else  Play(Animations.IDLE, false, false);
     }

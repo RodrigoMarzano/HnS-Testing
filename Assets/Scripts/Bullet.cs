@@ -10,6 +10,7 @@ public class Bullet : MonoBehaviour
             Destroy(gameObject);
         if (other.gameObject.CompareTag("Player"))
         {
+            other.gameObject.GetComponentInParent<PlayerAnimations>().PlayHurtAnimation();
             other.gameObject.GetComponentInParent<PlayerHealth>().LoseHealth(5);
             Destroy(gameObject);
         }

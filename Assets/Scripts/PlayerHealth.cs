@@ -12,6 +12,7 @@ public class PlayerHealth : MonoBehaviour
     private TextMeshProUGUI text;
     private GameObject tmp;
     private int health;
+    private bool playerIsDead = false;
 
     private void Awake()
     {
@@ -30,10 +31,18 @@ public class PlayerHealth : MonoBehaviour
     public void LoseHealth(int dmg)
     {
         health -= dmg; 
-        if (health <= 0)
+        if (health <= 0 && !playerIsDead)
         {
             health = 0;
-            GameManager.main.Defeat();
+            playerIsDead = true;
+            GetComponent<PlayerMovement>().playerDied = true;
+            PlayerAnimations.instance.PlayDeathAnimation();
+            StartCoroutine(LooseState());
         }
+    }
+    private IEnumerator LooseState()
+    {
+        yield return new WaitForSeconds(PlayerAnimations.instance.anim.GetCurrentAnimatorStateInfo(0).length - 0.1f);
+        GameManager.main.Defeat();
     }
 }
