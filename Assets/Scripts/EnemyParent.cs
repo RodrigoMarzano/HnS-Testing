@@ -7,7 +7,6 @@ public abstract class EnemyParent : MonoBehaviour
 {
     [Header("References")]
     public LayerMask playerLayer;
-    public float playerDistance;
 
     [Header("Attributes")]
     public float timeBetweenAttacks;
@@ -19,10 +18,6 @@ public abstract class EnemyParent : MonoBehaviour
     [NonSerialized] public bool playerInRange;
     [NonSerialized] public int hitIndex;
 
-    public void CheckPlayerDistance()
-    {
-        playerInRange = Physics.CheckSphere(transform.position, playerDistance, playerLayer);
-    }
     public void ResetAttack()
     {
         alreadyAttacked = false;
@@ -37,7 +32,7 @@ public abstract class EnemyParent : MonoBehaviour
     {
         Destroy(gameObject);
     }
-    public bool HasBeenHitten(int _hitIndex)
+    public bool HasBeenHit(int _hitIndex)
     {
         if(_hitIndex > hitIndex)
         {

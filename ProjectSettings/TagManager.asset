@@ -8,6 +8,7 @@ TagManager:
   - Blade
   - Environment
   - PowerUp
+  - PlayerVisuals
   layers:
   - Default
   - TransparentFX
@@ -19,7 +20,7 @@ TagManager:
   - Player
   - Enemies
   - PowerUps
-  - 
+  - Bullet
   - 
   - 
   - 

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Experimental.Rendering;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -71,7 +72,7 @@ public class PlayerMovement : MonoBehaviour
         Inputs();
         SpeedControl();
         JumpSpeedControl();
-        DisplayDebug();
+        //DisplayDebug();
     }
     private void FixedUpdate()
     {
@@ -83,15 +84,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (ableToGroundCheck)
         {
-            if (Physics.Raycast(transform.position + Vector3.up * .1f, Vector3.down, 0.2f, environmnetLayer) ||
-                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(0, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer) ||
-                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer) ||
-                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, 0), Vector3.down, 0.2f, environmnetLayer) ||
-                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer) ||
-                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(0, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer) ||
-                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer) ||
-                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, 0), Vector3.down, 0.2f, environmnetLayer) ||
-                Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer))
+            if (Grounded())
             {
                 grounded = true;
             } else grounded = false;
@@ -106,6 +99,19 @@ public class PlayerMovement : MonoBehaviour
         yield return new WaitForSeconds(.1f);
         ableToGroundCheck = true;
     }
+    private bool Grounded()
+    {
+        if (Physics.Raycast(transform.position + Vector3.up * .1f, Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(0, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, 0), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(0, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, 0), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        else return false;
+    } 
     private void Inputs()
     {
         movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
@@ -236,7 +242,7 @@ public class PlayerMovement : MonoBehaviour
     {
 
         debugTime += Time.deltaTime;
-        Debug.Log("size"+ playerHitBox.size);
+        //Debug.Log("size"+ playerHitBox.size);
         //Debug.Log("Grounded "+grounded);
         //if (doubleJump) Debug.Log("si");
         //Vector3 jumpVel = new(0f, rb.velocity.y, 0f);

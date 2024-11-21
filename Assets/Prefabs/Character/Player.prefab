@@ -1862,10 +1862,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6016408391717731931}
-  - component: {fileID: 8879195170629074473}
+  - component: {fileID: 1623952072766791044}
   m_Layer: 7
   m_Name: Player Visuals
-  m_TagString: Player
+  m_TagString: PlayerVisuals
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1892,7 +1892,7 @@ Transform:
   - {fileID: 3418149107082466975}
   m_Father: {fileID: 3892371019850967764}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &8879195170629074473
+--- !u!65 &1623952072766791044
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1911,7 +1911,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.7, y: 1.8, z: 0.7}
+  m_Size: {x: 0.5, y: 1.8, z: 0.4}
   m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!1 &5863131507460134153
 GameObject:
@@ -1923,6 +1923,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3892371019850967764}
   - component: {fileID: 5042561598121997605}
+  - component: {fileID: 6087594104230878319}
   - component: {fileID: 6672621861945353641}
   - component: {fileID: 265544482626967450}
   - component: {fileID: 8935242272673728308}
@@ -1974,6 +1975,29 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!136 &6087594104230878319
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5863131507460134153}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 1783
+  m_LayerOverridePriority: 3
+  m_IsTrigger: 0
+  m_ProvidesContacts: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.8
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!54 &6672621861945353641
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1999,7 +2023,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!114 &265544482626967450
 MonoBehaviour:
@@ -2040,9 +2064,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim: {fileID: 0}
-  notAttacking: 1
   comboResetTime: 2
   postComboCooldown: 0.5
+  notAttacking: 1
+  hitIndex: 0
+  swordHitBox: {fileID: 0}
 --- !u!114 &2281178942856036172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2055,11 +2081,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f868dc359035f24aab74436de743387, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Enemies:
+  enemyLayer:
     serializedVersion: 2
     m_Bits: 256
-  player: {fileID: 3892371019850967764}
+  playerVisuals: {fileID: 6016408391717731931}
   attackKey: 323
+  rotationSpeed: 90
+  attackRange: 4
+  moveSpeed: 5
+  stopDistance: 2
   attackDamage: 10
 --- !u!114 &2833371706872886929
 MonoBehaviour:

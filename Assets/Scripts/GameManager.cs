@@ -11,12 +11,15 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject defeatMenu;
     [SerializeField] private GameObject winMenu;
     [SerializeField] private GameObject pauseMenu;
+    [SerializeField] private LayerMask bullets;
 
-    [NonSerialized] public bool paused = false;
     public static GameManager main;
-    internal bool defeated;
     public KeyCode resetKey = KeyCode.R;
     public KeyCode pauseKey = KeyCode.Escape;
+    
+    internal bool defeated;
+    private bool godMode = false;
+    private bool paused = false;
 
     private void Awake()
     {
@@ -27,6 +30,7 @@ public class GameManager : MonoBehaviour
     }
     private void Update()
     {
+        GodMode();
         Inputs();
     }
 
@@ -95,5 +99,21 @@ public class GameManager : MonoBehaviour
     public void ResumeTime()
     {
         Time.timeScale = 1f;
+    }
+    private void GodMode()
+    {
+        if (Input.GetKeyDown(KeyCode.I))
+        {
+            if (!godMode)
+            {
+                GameObject.Find("Player").GetComponentInChildren<BoxCollider>().excludeLayers = bullets;
+                godMode = true;
+            }
+            else if (godMode)
+            {
+                GameObject.Find("Player").GetComponentInChildren<BoxCollider>().excludeLayers = 0;
+                godMode = false;
+            }
+        }
     }
 }

@@ -200,7 +200,7 @@ GameObject:
   - component: {fileID: 557615071635336812}
   - component: {fileID: 2404603019745546131}
   - component: {fileID: 4489698452063571039}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Grip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -283,7 +283,7 @@ GameObject:
   - component: {fileID: 4948857628190705761}
   - component: {fileID: 1317719009213063825}
   - component: {fileID: 4293475162203910906}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Barrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -364,7 +364,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4556467131888369424}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: ShootingPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -395,7 +395,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6012664885041489430}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}

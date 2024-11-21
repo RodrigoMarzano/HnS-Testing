@@ -5,16 +5,16 @@ using UnityEngine;
 
 public class PlayerAnimations : AnimatorBrain
 {
-    public static PlayerAnimations instance;
-    [HideInInspector] public bool notAttacking;
-    [HideInInspector] public int hitIndex = 0;
-
     [Header("Attributes")]
     [SerializeField] private float comboResetTime = 2f;
     [SerializeField] private float postComboCooldown = 1f;
 
+    public static PlayerAnimations instance;
+    [HideInInspector] public bool notAttacking;
+    [HideInInspector] public int hitIndex = 0;
+    [HideInInspector] public BoxCollider swordHitBox;
+
     private PlayerMovement playerMovement;
-    private BoxCollider swordHitBox;
     private int comboStep = 0;
     private bool bufferedInput = false;
     private bool comboOnCooldown = false;
@@ -83,10 +83,10 @@ public class PlayerAnimations : AnimatorBrain
     #region Combos Code
     private bool ReadyToAttack()
     {
-        return Input.GetKeyDown(GetComponent<PlayerAttacks>().attackKey);
+        return Input.GetKeyDown(KeyCode.Mouse0);
     }
 
-    private bool CanAdvanceCombo()
+    public bool CanAdvanceCombo()
     {
         var stateInfo = anim.GetCurrentAnimatorStateInfo(0);
         return notAttacking || (stateInfo.normalizedTime >= 0.75f && stateInfo.IsName(attackAnimations[comboStep - 1].ToString()));
@@ -99,7 +99,7 @@ public class PlayerAnimations : AnimatorBrain
         Play(attackAnimations[comboStep - 1], true, false);
         hitIndex++;
         swordHitBox.enabled = true;
-        StartCoroutine(DisableSwordHitBox(anim.GetCurrentAnimatorStateInfo(0).length));
+        StartCoroutine(DisableSwordHitBox(anim.GetCurrentAnimatorStateInfo(0).length * 0.85f));
         notAttacking = false;
     }
 
