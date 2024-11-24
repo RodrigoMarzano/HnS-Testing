@@ -4,6 +4,12 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
+    private int dmg;
+
+    public void ModdifyDamage(int _dmg)
+    {
+        dmg = _dmg;
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Environment"))
@@ -11,7 +17,7 @@ public class Bullet : MonoBehaviour
         if (other.gameObject.CompareTag("PlayerVisuals"))
         {
             other.gameObject.GetComponentInParent<PlayerAnimations>().PlayHurtAnimation();
-            other.gameObject.GetComponentInParent<PlayerHealth>().LoseHealth(5);
+            other.gameObject.GetComponentInParent<PlayerHealth>().LoseHealth(dmg);
             Destroy(gameObject);
         }
     }

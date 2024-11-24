@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Burst.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
@@ -8,10 +9,15 @@ public class GunEnemy : EnemyParent
     [SerializeField] private GameObject bullet;
 
     private Transform bulletSpawn;
-    private Transform gunTransform;
+    private Transform gunTransform; 
+    private Coroutine gettingHit;
+    private bool hit = true;
+    private float originalSpeed;
+
 
     private void Awake()
     {
+        originalSpeed = baseSpeed;
         bulletSpawn = transform.Find("Gun/ShootingPoint");
         gunTransform = GetComponentInChildren<Transform>();
     }
@@ -82,10 +88,50 @@ public class GunEnemy : EnemyParent
         if (!alreadyAttacked)
         {
             Rigidbody rb = Instantiate(bullet, bulletSpawn.position, bulletSpawn.rotation).GetComponent<Rigidbody>();
+            rb.GameObject().GetComponent<Bullet>().ModdifyDamage(attackDamage);
             Vector3 bulletDirection = (target.position - bulletSpawn.position).normalized;
             rb.AddForce(bulletDirection * 32f, ForceMode.Impulse);
             alreadyAttacked = true;
             Invoke(nameof(ResetAttack), timeBetweenAttacks);
+        }
+    }
+    public void GotHit(Vector3 _force)
+    {
+        if (IsBeeingHit())
+        {
+            baseSpeed = 0f;
+            alreadyAttacked = true;
+            StartCoroutine(ApplyStagger(_force));
+        }
+    }
+    private bool IsBeeingHit()
+    {
+        if (gettingHit != null)
+        {
+            StopCoroutine(gettingHit);
+        }
+        gettingHit = StartCoroutine(ResetHitTimer());
+        return hit;
+    }
+    private IEnumerator ResetHitTimer()
+    {
+        hit = true;
+        yield return new WaitForSeconds(1f);
+        baseSpeed = originalSpeed;
+        alreadyAttacked = false;
+        hit = false;
+        gettingHit = null;
+    }
+    private IEnumerator ApplyStagger(Vector3 force)
+    {
+        float staggerDuration = 0.2f;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < staggerDuration)
+        {
+            transform.position += force * Time.deltaTime;
+            elapsedTime += Time.deltaTime;
+            yield return null;
         }
     }
 }

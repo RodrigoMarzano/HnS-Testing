@@ -118,15 +118,24 @@ public class PlayerAttacks : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Enemy"))
+        if (other.gameObject.CompareTag("GunEnemy"))
         {
             EnemyParent enemy = other.gameObject.GetComponent<EnemyParent>();
-            GunEnemy agent = enemy.GetComponent<GunEnemy>();
             if (!enemy.HasBeenHit(PlayerAnimations.instance.hitIndex))
             {
                 StartCoroutine(AttackStopTime());
                 enemy.TakeDamage(attackDamage);
-                agent.GotHit(moveSpeed * 1.75f * playerVisuals.transform.forward);
+                enemy.GetComponent<GunEnemy>().GotHit(moveSpeed * 1.75f * playerVisuals.transform.forward);
+            }
+        }
+        if (other.gameObject.CompareTag("SwordEnemy"))
+        {
+            EnemyParent enemy = other.gameObject.GetComponent<EnemyParent>();
+            if (!enemy.HasBeenHit(PlayerAnimations.instance.hitIndex))
+            {
+                StartCoroutine(AttackStopTime());
+                enemy.TakeDamage(attackDamage);
+                enemy.GetComponent<SwordEnemy>().GotHit(moveSpeed * 1.75f * playerVisuals.transform.forward);
             }
         }
     }

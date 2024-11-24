@@ -16,6 +16,7 @@ public abstract class EnemyParent : MonoBehaviour
     [Header("Attributes")]
     public float health;
     public float baseSpeed = 3f;
+    public int attackDamage = 0;
     public float timeBetweenAttacks;
 
     [Header("Speed Factors")]
@@ -32,20 +33,16 @@ public abstract class EnemyParent : MonoBehaviour
     public float fleeRange = 8f;
 
     [NonSerialized] public GameObject player;
-    [NonSerialized] public bool alreadyAttacked = false;
-    [NonSerialized] public int hitIndex;
     [NonSerialized] public Vector3 walkPoint;
+    [NonSerialized] public bool alreadyAttacked = false;
     [NonSerialized] public bool walkPointSet;
     [NonSerialized] public bool playerInSightRange, playerInAttackRange, playerIsInFleeRange;
+    [NonSerialized] public int hitIndex;
     [NonSerialized] public float timer;
 
-    private Coroutine gettingHit;
-    private bool hit = true;
-    private float originalSpeed;
 
     private void Awake()
     {
-        originalSpeed = baseSpeed;
         target = GameObject.Find("Player/Player Orientation").transform;
         agent = GetComponent<NavMeshAgent>();
     }
@@ -72,43 +69,4 @@ public abstract class EnemyParent : MonoBehaviour
         }
         else return true;
     }
-    public void GotHit(Vector3 _force)
-    {
-        if (IsBeeingHit())
-        {
-            baseSpeed = 0f;
-            alreadyAttacked = true;
-            StartCoroutine(ApplyStagger(_force));
-        }
-    }
-    public bool IsBeeingHit()
-    {
-        if (gettingHit != null)
-        {
-            StopCoroutine(gettingHit);
-        }
-        gettingHit = StartCoroutine(ResetHitTimer());
-        return hit;
-    }
-    private IEnumerator ResetHitTimer()
-    {
-        hit = true;
-        yield return new WaitForSeconds(1f);
-        baseSpeed = originalSpeed;
-        hit = false;
-        gettingHit = null;
-    }
-    private IEnumerator ApplyStagger(Vector3 force)
-    {
-        float staggerDuration = 0.2f;
-        float elapsedTime = 0f;
-
-        while (elapsedTime < staggerDuration)
-        {
-            transform.position += force * Time.deltaTime;
-            elapsedTime += Time.deltaTime;
-            yield return null;
-        }
-    }
-
 }

@@ -4,11 +4,12 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - Enemy
   - Blade
   - Environment
   - PowerUp
   - PlayerVisuals
+  - GunEnemy
+  - SwordEnemy
   layers:
   - Default
   - TransparentFX

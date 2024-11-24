@@ -1,9 +1,25 @@
 using System.Collections;
+using Unity.Burst.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using static UnityEngine.Rendering.DebugUI;
 public class SwordEnemy : EnemyParent
 {
+    [Header("References")]
+    [SerializeField]private Collider sword;
+
+    private Coroutine gettingHit;
+    private bool hit = true;
+    private float originalSpeed;
+    private Animator anim;
+
+    private void Awake()
+    {
+        anim = GetComponentInChildren<Animator>();
+        originalSpeed = baseSpeed;
+        sword.enabled = false;
+    }
     private void FixedUpdate()
     {
         MovementConditions();
@@ -48,18 +64,12 @@ public class SwordEnemy : EnemyParent
     {
         agent.speed = baseSpeed * attackSpeedFactor;
         agent.destination = target.position;
-        AttackHandler();
     }
     private void FleeFromPlayer()
     {
-        timer += Time.deltaTime;
-        if (timer >= fleeWalkpointTimer)
-        {
-            SearchWalkPoint();
-            timer = 0f;
-        }
-        agent.speed = baseSpeed * fleeSpeedFactor;
-        agent.destination = walkPoint;
+        Vector3 direction = (transform.position - target.position).normalized;
+        Vector3 targetPosition = target.position + direction * fleeRange;
+        agent.SetDestination(targetPosition);
         AttackHandler();
     }
     private void AttackHandler()
@@ -70,7 +80,63 @@ public class SwordEnemy : EnemyParent
         if (!alreadyAttacked)
         {
             alreadyAttacked = true;
+            anim.CrossFade("Swing Sword", 0f);
             Invoke(nameof(ResetAttack), timeBetweenAttacks);
+            StartCoroutine(SwordHitBoxHandler(anim.GetCurrentAnimatorStateInfo(0).length * 0.4f));
+        }
+    }
+    private IEnumerator SwordHitBoxHandler(float time)
+    {
+        sword.enabled = true;
+        yield return new WaitForSeconds(time);
+        sword.enabled = false;
+    }
+    public void GotHit(Vector3 _force)
+    {
+        if (IsBeeingHit())
+        {
+            baseSpeed = 0f;
+            alreadyAttacked = true;
+            StartCoroutine(ApplyStagger(_force));
+        }
+    }
+    private bool IsBeeingHit()
+    {
+        if (gettingHit != null)
+        {
+            StopCoroutine(gettingHit);
+        }
+        gettingHit = StartCoroutine(ResetHitTimer());
+        return hit;
+    }
+    private IEnumerator ResetHitTimer()
+    {
+        hit = true;
+        yield return new WaitForSeconds(1f);
+        baseSpeed = originalSpeed;
+        alreadyAttacked = false;
+        hit = false;
+        gettingHit = null;
+    }
+    private IEnumerator ApplyStagger(Vector3 force)
+    {
+        float staggerDuration = 0.2f;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < staggerDuration)
+        {
+            transform.position += force * Time.deltaTime;
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("PlayerVisuals"))
+        {
+            other.gameObject.GetComponentInParent<PlayerAnimations>().PlayHurtAnimation();
+            other.gameObject.GetComponentInParent<PlayerHealth>().LoseHealth(attackDamage);
         }
     }
 }
