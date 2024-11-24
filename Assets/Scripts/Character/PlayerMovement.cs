@@ -39,6 +39,7 @@ public class PlayerMovement : MonoBehaviour
     [NonSerialized] public BoxCollider playerHitBox;
 
     //jump vars
+    private bool jumpKeyPressed = false;
     private bool readyToJump = true;
     private bool canJump = false;
     private bool doubleJump = true;
@@ -47,16 +48,14 @@ public class PlayerMovement : MonoBehaviour
 
     //movement vars
     [NonSerialized] public Vector2 movement;
-    private Vector3 moveDirection;
+    [NonSerialized] public Vector3 moveDirection;
+    private bool playerStopped = false;
 
     //animation vars
     [NonSerialized] public bool isDoubleJumping = false;
 
     //powerUp vars
     private bool poweredUp = false;
-
-    //debug vars
-    private float debugTime = 0;
 
     private void Start()
     {
@@ -72,12 +71,20 @@ public class PlayerMovement : MonoBehaviour
         Inputs();
         SpeedControl();
         JumpSpeedControl();
-        //DisplayDebug();
     }
     private void FixedUpdate()
     {
-        if (!playerDied)
-        MovePlayer();
+        if (!playerDied && !PlayerAnimations.instance.swordHitBox.enabled)
+        {
+            ResumeMovement();
+            MovePlayer();
+            if (jumpKeyPressed)
+            {
+                Jump();
+                jumpKeyPressed = false;
+            }
+        }
+        else StopPlayer();
     }
     #region General
     private void GroundCheck()
@@ -116,26 +123,29 @@ public class PlayerMovement : MonoBehaviour
     {
         movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
         if (Input.GetKeyDown(jumpKey))
-        {  
-            if (readyToJump && grounded && canJump)
-            {
-                StartCoroutine(GroundReset());
-                Jump();
-                readyToJump = false;
-                Invoke(nameof(ResetJump), jumpCoolDown);
-            }
-            else if (doubleJump)
-            {
-                Jump();
-                isDoubleJumping = true;
-                doubleJump = false;
-            }
-        }
+            jumpKeyPressed = true;
     }
     #endregion
     #region Jump
     private void Jump()
     {
+        if (readyToJump && grounded && canJump)
+        {
+            StartCoroutine(GroundReset());
+            JumpForce();
+            readyToJump = false;
+            Invoke(nameof(ResetJump), jumpCoolDown);
+        }
+        else if (doubleJump)
+        {
+            JumpForce();
+            isDoubleJumping = true;
+            doubleJump = false;
+        }
+    }
+    private void JumpForce()
+    {
+        jumpKeyPressed = false;
         rb.velocity = new Vector3(rb.velocity.x, 0f, rb.velocity.z);
         if (!poweredUp)
         rb.AddForce(transform.up * jumpForce, ForceMode.Impulse);
@@ -211,6 +221,19 @@ public class PlayerMovement : MonoBehaviour
             rb.velocity = new Vector3(rb.velocity.x,limitedVel.y,rb.velocity.z);
         }
     }
+    private void StopPlayer()
+    {
+        if (!playerStopped)
+        {
+            rb.velocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            playerStopped = true;
+        }
+    }
+    private void ResumeMovement()
+    {
+        if (playerStopped) playerStopped = false;
+    }
     #endregion
     #region PowerUp
     private IEnumerator PowerUp()
@@ -238,21 +261,4 @@ public class PlayerMovement : MonoBehaviour
         }
     }
     #endregion
-    private void DisplayDebug()
-    {
-
-        debugTime += Time.deltaTime;
-        //Debug.Log("size"+ playerHitBox.size);
-        //Debug.Log("Grounded "+grounded);
-        //if (doubleJump) Debug.Log("si");
-        //Vector3 jumpVel = new(0f, rb.velocity.y, 0f);
-        //Vector3 flatVel = new(rb.velocity.x, 0f, rb.velocity.z);
-        //Debug.Log("vector    " + rb.velocity);
-        //Debug.Log("flatvel    " + flatVel.magnitude);
-        //Debug.Log("jumpVel    " + jumpVel.y);
-        //Debug.Log("vectormag    " + rb.velocity.magnitude);
-        //Debug.Log(horizontalInput);
-        //Debug.Log(verticalInput);
-        debugTime = 0;
-    }
 }

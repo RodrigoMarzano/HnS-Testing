@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3008346020996447906}
   - component: {fileID: 813445320888408371}
   - component: {fileID: 1718583168154296521}
-  - component: {fileID: 4042146438100181982}
+  - component: {fileID: 3661549832696239865}
   m_Layer: 8
   m_Name: Enemy01
   m_TagString: Enemy
@@ -107,14 +107,14 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!136 &813445320888408371
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -160,7 +160,7 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &4042146438100181982
+--- !u!114 &3661549832696239865
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -169,26 +169,29 @@ MonoBehaviour:
   m_GameObject: {fileID: 1520441911515725099}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb2939e8443edc24aa7f08bde6c8c7a4, type: 3}
+  m_Script: {fileID: 11500000, guid: 8dd757c556c90174cba7943017d3e14e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
-  playerDistance: 0
   timeBetweenAttacks: 1.5
   health: 50
-  agent: {fileID: 1718583168154296521}
   environmentLayer:
     serializedVersion: 2
     m_Bits: 64
+  agent: {fileID: 1718583168154296521}
   bullet: {fileID: 1605445299385741947, guid: ab1cf95c22f0c204389dc72a9b8e97ff, type: 3}
-  speed: 5
+  speed: 3
+  patrolSpeedFactor: 0.3
+  chaseSpeedFactor: 1
+  attackSpeedFactor: 0.8
+  fleeSpeedFactor: 0.6
+  fleeWalkpointTimer: 2
   walkPointRange: 20
   sightRange: 30
   attackRange: 15
   fleeRange: 8
-  fleeWalkpointTimer: 2
 --- !u!1 &2927460579087143911
 GameObject:
   m_ObjectHideFlags: 0

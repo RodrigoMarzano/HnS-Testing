@@ -3,18 +3,18 @@ using System;
 
 public abstract class AnimatorBrain : MonoBehaviour
 {
-    private readonly static int[] animations =
+    public readonly static int[] animations =
     {
         Animator.StringToHash("IDLE"),
         Animator.StringToHash("RUN"),
         Animator.StringToHash("JUMP"),
         Animator.StringToHash("FALL"),
         Animator.StringToHash("DOUBLE_JUMP"),
-        Animator.StringToHash("LIGHT_ATK_1"),
-        Animator.StringToHash("LIGHT_ATK_2"),
-        Animator.StringToHash("LIGHT_ATK_3"),
-        Animator.StringToHash("LIGHT_ATK_4"),
-        Animator.StringToHash("LIGHT_ATK_5"),
+        Animator.StringToHash("ATK_LIGHT_1"),
+        Animator.StringToHash("ATK_LIGHT_2"),
+        Animator.StringToHash("ATK_LIGHT_3"),
+        Animator.StringToHash("ATK_LIGHT_4"),
+        Animator.StringToHash("ATK_LIGHT_5"),
         Animator.StringToHash("HURT_1"),
         Animator.StringToHash("HURT_2"),
         Animator.StringToHash("HURT_3"),
@@ -75,11 +75,11 @@ public enum Animations
     JUMP,
     FALL,
     DOUBLE_JUMP,
-    LIGHT_ATK_1,
-    LIGHT_ATK_2,
-    LIGHT_ATK_3,
-    LIGHT_ATK_4,
-    LIGHT_ATK_5,
+    ATK_LIGHT_1,
+    ATK_LIGHT_2,
+    ATK_LIGHT_3,
+    ATK_LIGHT_4,
+    ATK_LIGHT_5,
     HURT_1,
     HURT_2,
     HURT_3,

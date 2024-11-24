@@ -2,41 +2,25 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
-public class EnemyNavigationBehaviour : EnemyParent
+public class GunEnemy : EnemyParent
 {
-    [Header("References")]
-    [SerializeField] private NavMeshAgent agent;
-    [SerializeField] private LayerMask environmentLayer;
+    [Header("Bullet")]
     [SerializeField] private GameObject bullet;
-
-    [Header("Attributes")]
-    [SerializeField] private float speed = 3f;
-    [SerializeField] private float walkPointRange;
-    [SerializeField] private float sightRange, attackRange, fleeRange;
-    [SerializeField] private float fleeWalkpointTimer = 2f;
 
     private Transform bulletSpawn;
     private Transform gunTransform;
-    private Vector3 walkPoint;
-    private bool walkPointSet;
-    private bool playerInSightRange, playerInAttackRange, playerIsInFleeRange;
-    private float timer;
 
     private void Awake()
     {
-        agent = GetComponent<NavMeshAgent>();
         bulletSpawn = transform.Find("Gun/ShootingPoint");
-        target = GameObject.Find("Player/Player Orientation").transform;
         gunTransform = GetComponentInChildren<Transform>();
     }
     private void FixedUpdate()
     {
         MovementConditions();
     }
-
     private void MovementConditions()
     {
-        agent.speed = speed;
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, playerLayer);
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, playerLayer);
         playerIsInFleeRange = Physics.CheckSphere(transform.position, fleeRange, playerLayer);
@@ -50,7 +34,7 @@ public class EnemyNavigationBehaviour : EnemyParent
         if (!walkPointSet) SearchWalkPoint();
         else if (walkPointSet) agent.destination = walkPoint;
 
-        agent.speed = speed * 0.5f;
+        agent.speed = baseSpeed * patrolSpeedFactor;
         Vector3 distanceToWalkPoint = transform.position - walkPoint;
 
         if (distanceToWalkPoint.magnitude < 1f)
@@ -68,10 +52,12 @@ public class EnemyNavigationBehaviour : EnemyParent
     }
     private void ChasePlayer()
     {
+        agent.speed = baseSpeed * chaseSpeedFactor;
         agent.destination = target.position;
     }
     private void AttackPlayer()
     {
+        agent.speed = baseSpeed * attackSpeedFactor;
         agent.destination = target.position;
         AttackHandler();
     }
@@ -83,7 +69,7 @@ public class EnemyNavigationBehaviour : EnemyParent
             SearchWalkPoint();
             timer = 0f;
         }
-        agent.speed = speed * 0.8f;
+        agent.speed = baseSpeed * fleeSpeedFactor;
         agent.destination = walkPoint;
         AttackHandler();
     }

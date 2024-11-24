@@ -30,11 +30,11 @@ public class PlayerAnimations : AnimatorBrain
         Animations.HURT_3,
     };
     private readonly Animations[] attackAnimations = {
-        Animations.LIGHT_ATK_1,
-        Animations.LIGHT_ATK_2,
-        Animations.LIGHT_ATK_3,
-        Animations.LIGHT_ATK_4,
-        Animations.LIGHT_ATK_5
+        Animations.ATK_LIGHT_1,
+        Animations.ATK_LIGHT_2,
+        Animations.ATK_LIGHT_3,
+        Animations.ATK_LIGHT_4,
+        Animations.ATK_LIGHT_5
     };
     private void Awake()
     {
@@ -51,6 +51,10 @@ public class PlayerAnimations : AnimatorBrain
     {
         CheckAttack();
         CheckMovement();
+        if (!IsAttacking())
+            swordHitBox.enabled = false;
+        else 
+            swordHitBox.enabled = true;
         //DisplayDebug();
     }
 
@@ -68,7 +72,7 @@ public class PlayerAnimations : AnimatorBrain
     {
         ComboReset();
 
-        if (ReadyToAttack() && !comboOnCooldown)
+        if (Input.GetKeyDown(KeyCode.Mouse0) && !comboOnCooldown)
         {
             bufferedInput = true;
         }
@@ -79,30 +83,32 @@ public class PlayerAnimations : AnimatorBrain
             ComboHandler();
         }
     }
-
-    #region Combos Code
-    private bool ReadyToAttack()
+    private bool IsAttacking()
     {
-        return Input.GetKeyDown(KeyCode.Mouse0);
+        foreach (var attackAnimation in attackAnimations)
+        {
+            if (anim.GetCurrentAnimatorStateInfo(0).shortNameHash == animations[(int)attackAnimation])
+            {
+                return true; 
+            }
+        }
+        return false;
     }
-
+    #region Combos Code
     public bool CanAdvanceCombo()
     {
         var stateInfo = anim.GetCurrentAnimatorStateInfo(0);
         return notAttacking || (stateInfo.normalizedTime >= 0.75f && stateInfo.IsName(attackAnimations[comboStep - 1].ToString()));
     }
-
     private void ComboHandler()
     {
         lastAttackTime = Time.time;
         comboStep = Mathf.Clamp(comboStep + 1, 1, attackAnimations.Length);
         Play(attackAnimations[comboStep - 1], true, false);
         hitIndex++;
-        swordHitBox.enabled = true;
-        StartCoroutine(DisableSwordHitBox(anim.GetCurrentAnimatorStateInfo(0).length * 0.85f));
         notAttacking = false;
+        GetComponent<PlayerAttacks>().isMoving = false;
     }
-
     private void ComboReset()
     {
         if (Time.time - lastAttackTime > comboResetTime || comboStep >= attackAnimations.Length)
@@ -110,7 +116,6 @@ public class PlayerAnimations : AnimatorBrain
             StartCoroutine(ResetComboAfterDelay());
         }
     }
-
     private IEnumerator ResetComboAfterDelay()
     {
         yield return new WaitForSeconds(0.1f);
@@ -119,11 +124,6 @@ public class PlayerAnimations : AnimatorBrain
         comboOnCooldown = true;
         yield return new WaitForSeconds(postComboCooldown);
         comboOnCooldown = false;
-    }
-    private IEnumerator DisableSwordHitBox(float _wait)
-    {
-        yield return new WaitForSeconds(_wait);
-        swordHitBox.enabled = false;
     }
     #endregion
     private void CheckMovement()

@@ -1,4 +1,9 @@
+using System;
+using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.EventSystems;
 
 public class PlayerAttacks : MonoBehaviour
 {
@@ -14,27 +19,31 @@ public class PlayerAttacks : MonoBehaviour
     [SerializeField] private float stopDistance = 1f;
     [SerializeField] private int attackDamage = 10;
 
-    private Transform closestEnemy;
-    private bool isMovingToTarget = false;
+    [NonSerialized] public bool isMoving = false;
+    public bool isMovingToTarget = false;
 
+    private PlayerMovement playerMovement;
+    private Transform closestEnemy;
+
+    private void Awake()
+    {
+        playerMovement = GetComponent<PlayerMovement>();
+    }
     private void Update()
     {
-        Inputs();
+        if(PlayerAnimations.instance.swordHitBox.enabled)
+            DetectAndTargetEnemy();
     }
     private void FixedUpdate()
     {
-        if (isMovingToTarget && closestEnemy != null)
+        if (PlayerAnimations.instance.swordHitBox.enabled)
         {
-            RotateTowardsTarget();
-            MoveTowardTargetIfNeeded();
-        }
-    }
-
-    private void Inputs()
-    {
-        if (Input.GetKeyDown(attackKey))
-        {
-            DetectAndTargetEnemy();
+            if (isMovingToTarget && closestEnemy != null)
+            {
+                RotateTowardsTarget();
+                MoveTowardTargetIfNeeded();
+            }
+            MoveForwards();
         }
     }
 
@@ -59,12 +68,10 @@ public class PlayerAttacks : MonoBehaviour
             }
             closestEnemy = nearestEnemy;
             isMovingToTarget = true;
-            Debug.Log("Targeting enemy: " + closestEnemy.name);
             RotateTowardsTarget();
         }
         else
         {
-            Debug.Log("No enemies in range.");
             closestEnemy = null;
             isMovingToTarget = false;
         }
@@ -77,19 +84,15 @@ public class PlayerAttacks : MonoBehaviour
         }
         else
         {
-            Debug.Log("Reached target!");
             isMovingToTarget = false;
             closestEnemy = null;
         }
     }
-
     private void MoveTowardTarget()
     {
         Vector3 direction = (closestEnemy.position - transform.position).normalized;
         transform.position += moveSpeed * Time.deltaTime * new Vector3(direction.x,0,direction.z);
-        Debug.Log("Moving toward: " + closestEnemy.name);
     }
-
     private void RotateTowardsTarget()
     {
         if (closestEnemy == null) return;
@@ -98,15 +101,33 @@ public class PlayerAttacks : MonoBehaviour
         direction.y = 0;
         Quaternion targetRotation = Quaternion.LookRotation(direction);
         playerVisuals.rotation = Quaternion.Slerp(playerVisuals.rotation, targetRotation, Time.deltaTime * rotationSpeed);
-        Debug.Log("Rotating towards: " + closestEnemy.name);
+    }
+    private void MoveForwards()
+    {
+        if (isMoving) return;
+        isMoving = true;
+
+        playerMovement.rb.AddForce(moveSpeed * 3f * playerVisuals.transform.forward, ForceMode.Impulse);
+    }
+    private IEnumerator AttackStopTime()
+    {
+        Time.timeScale = .1f;
+        yield return new WaitForSeconds(0.04f);
+        Time.timeScale = 1f;
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Enemy"))
         {
-            if (other.gameObject.GetComponent<EnemyParent>().HasBeenHit(PlayerAnimations.instance.hitIndex))
-                other.gameObject.GetComponent<EnemyParent>().TakeDamage(attackDamage);
+            EnemyParent enemy = other.gameObject.GetComponent<EnemyParent>();
+            GunEnemy agent = enemy.GetComponent<GunEnemy>();
+            if (!enemy.HasBeenHit(PlayerAnimations.instance.hitIndex))
+            {
+                StartCoroutine(AttackStopTime());
+                enemy.TakeDamage(attackDamage);
+                agent.GotHit(moveSpeed * 1.75f * playerVisuals.transform.forward);
+            }
         }
     }
 
