@@ -20,7 +20,7 @@ public class PlayerAttacks : MonoBehaviour
     [SerializeField] private int attackDamage = 10;
 
     [NonSerialized] public bool isMoving = false;
-    public bool isMovingToTarget = false;
+    [NonSerialized] public bool isMovingToTarget = false;
 
     private PlayerMovement playerMovement;
     private Transform closestEnemy;

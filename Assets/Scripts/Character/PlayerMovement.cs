@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Attributes")]
     [SerializeField] private float groundDrag;
+    [SerializeField] private float gravityForce;
     public float moveSpeed;
 
     [Header("Jump Attributes")]
@@ -36,9 +37,9 @@ public class PlayerMovement : MonoBehaviour
     [NonSerialized] public Rigidbody rb;
     [NonSerialized] public bool grounded;
     [NonSerialized] public bool playerDied = false;
-    [NonSerialized] public BoxCollider playerHitBox;
 
     //jump vars
+    private Vector3 hitBoxSize;
     private bool jumpKeyPressed = false;
     private bool readyToJump = true;
     private bool canJump = false;
@@ -59,7 +60,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        playerHitBox = GetComponentInChildren<BoxCollider>();
+        hitBoxSize.x = GetComponentInChildren<BoxCollider>().size.x * .8f;
+        hitBoxSize.z = GetComponentInChildren<BoxCollider>().size.z * .8f;
         rb = GetComponent<Rigidbody>();
         tf = GetComponent<Transform>();
         rb.freezeRotation = true;
@@ -97,7 +99,11 @@ public class PlayerMovement : MonoBehaviour
             } else grounded = false;
             if (grounded)
                 rb.drag = groundDrag;
-            else rb.drag = 0;
+            else 
+            {
+                rb.drag = 0;
+                rb.AddForce(Vector3.down * gravityForce, ForceMode.Force);
+            }
         }
     }
     private IEnumerator GroundReset()
@@ -109,14 +115,14 @@ public class PlayerMovement : MonoBehaviour
     private bool Grounded()
     {
         if (Physics.Raycast(transform.position + Vector3.up * .1f, Vector3.down, 0.2f, environmnetLayer)) return true;
-        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(0, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
-        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
-        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, 0), Vector3.down, 0.2f, environmnetLayer)) return true;
-        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(playerHitBox.size.x, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
-        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(0, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
-        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, -playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
-        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, 0), Vector3.down, 0.2f, environmnetLayer)) return true;
-        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-playerHitBox.size.x, 0, playerHitBox.size.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(0, 0, hitBoxSize.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(hitBoxSize.x, 0, hitBoxSize.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(hitBoxSize.x, 0, 0), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(hitBoxSize.x, 0, -hitBoxSize.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(0, 0, -hitBoxSize.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-hitBoxSize.x, 0, -hitBoxSize.z), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-hitBoxSize.x, 0, 0), Vector3.down, 0.2f, environmnetLayer)) return true;
+        if (Physics.Raycast(transform.position + Vector3.up * .1f + new Vector3(-hitBoxSize.x, 0, hitBoxSize.z), Vector3.down, 0.2f, environmnetLayer)) return true;
         else return false;
     } 
     private void Inputs()

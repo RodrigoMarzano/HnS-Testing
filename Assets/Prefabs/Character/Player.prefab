@@ -2042,6 +2042,7 @@ MonoBehaviour:
     m_Bits: 64
   orientation: {fileID: 5362463705006428423}
   groundDrag: 8
+  gravityForce: 3.5
   moveSpeed: 10
   jumpForce: 15
   jumpCoolDown: 0.25
@@ -2091,7 +2092,6 @@ MonoBehaviour:
   moveSpeed: 5
   stopDistance: 2
   attackDamage: 10
-  isMovingToTarget: 0
 --- !u!114 &2833371706872886929
 MonoBehaviour:
   m_ObjectHideFlags: 0
