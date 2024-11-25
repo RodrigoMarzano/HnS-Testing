@@ -315,7 +315,7 @@ GameObject:
   - component: {fileID: 4346804646661676282}
   - component: {fileID: 1699192647829960178}
   m_Layer: 8
-  m_Name: Point Light (1)
+  m_Name: Point Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -347,7 +347,7 @@ Light:
   serializedVersion: 10
   m_Type: 2
   m_Shape: 0
-  m_Color: {r: 0.7830189, g: 0.71738917, b: 0.38781595, a: 1}
+  m_Color: {r: 0.9811321, g: 0.22842659, b: 0, a: 1}
   m_Intensity: 10
   m_Range: 15
   m_SpotAngle: 30

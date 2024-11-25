@@ -43,6 +43,6 @@ public class PlayerHealth : MonoBehaviour
     private IEnumerator LooseState()
     {
         yield return new WaitForSeconds(PlayerAnimations.instance.anim.GetCurrentAnimatorStateInfo(0).length - 0.1f);
-        GameManager.main.Defeat();
+        GameManager.instance.Defeat();
     }
 }

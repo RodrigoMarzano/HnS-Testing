@@ -262,7 +262,7 @@ public class PlayerMovement : MonoBehaviour
             if (!poweredUp)
             {
                 other.gameObject.SetActive(false);
-                StartCoroutine(PowerUp());
+                GameManager.instance.AddWinCondition();
             }
         }
     }

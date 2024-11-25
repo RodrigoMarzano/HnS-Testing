@@ -13,17 +13,18 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private LayerMask bullets;
 
-    public static GameManager main;
+    public static GameManager instance;
     public KeyCode resetKey = KeyCode.R;
     public KeyCode pauseKey = KeyCode.Escape;
     
     internal bool defeated;
     private bool godMode = false;
     private bool paused = false;
+    private int winCondition = 0;
 
     private void Awake()
     {
-        main = this;
+        instance = this;
         defeated = false;
         DisableCursor();
         ResumeTime();
@@ -91,6 +92,14 @@ public class GameManager : MonoBehaviour
         StopTime();
         EnableCursor();
         winMenu.SetActive(true);
+    }
+    public void AddWinCondition()
+    {
+        winCondition++;
+        if (winCondition == 2)
+        {
+            GameWon();
+        }
     }
     public void StopTime()
     {
