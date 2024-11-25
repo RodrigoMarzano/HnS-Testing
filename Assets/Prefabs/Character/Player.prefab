@@ -2042,7 +2042,7 @@ MonoBehaviour:
     m_Bits: 64
   orientation: {fileID: 5362463705006428423}
   groundDrag: 8
-  gravityForce: 3.5
+  gravityForce: 2
   moveSpeed: 10
   jumpForce: 15
   jumpCoolDown: 0.25
