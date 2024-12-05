@@ -22,7 +22,7 @@ public class SwordEnemy : EnemyParent
     }
     private void FixedUpdate()
     {
-        MovementConditions();
+        //MovementConditions();
     }
     private void MovementConditions()
     {
@@ -118,14 +118,14 @@ public class SwordEnemy : EnemyParent
         hit = false;
         gettingHit = null;
     }
-    private IEnumerator ApplyStagger(Vector3 force)
+    private IEnumerator ApplyStagger(Vector3 _force)
     {
         float staggerDuration = 0.2f;
         float elapsedTime = 0f;
 
         while (elapsedTime < staggerDuration)
         {
-            transform.position += force * Time.deltaTime;
+            transform.position += _force * Time.deltaTime;
             elapsedTime += Time.deltaTime;
             yield return null;
         }

@@ -43,8 +43,8 @@ public abstract class EnemyParent : MonoBehaviour
 
     private void Awake()
     {
-        target = GameObject.Find("Player/Player Orientation").transform;
         agent = GetComponent<NavMeshAgent>();
+        GetComponent<Rigidbody>().freezeRotation = true;
     }
     public void ResetAttack()
     {

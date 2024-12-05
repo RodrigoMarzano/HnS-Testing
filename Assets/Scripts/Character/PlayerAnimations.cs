@@ -87,7 +87,8 @@ public class PlayerAnimations : AnimatorBrain
     {
         foreach (var attackAnimation in attackAnimations)
         {
-            if (anim.GetCurrentAnimatorStateInfo(0).shortNameHash == animations[(int)attackAnimation])
+            AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(0);
+            if (stateInfo.shortNameHash == animations[(int)attackAnimation] && stateInfo.normalizedTime <= 0.75f)
             {
                 return true; 
             }
@@ -104,6 +105,7 @@ public class PlayerAnimations : AnimatorBrain
     {
         lastAttackTime = Time.time;
         comboStep = Mathf.Clamp(comboStep + 1, 1, attackAnimations.Length);
+        GetComponent<PlayerAttacks>().hasToMove = true;
         Play(attackAnimations[comboStep - 1], true, false);
         hitIndex++;
         notAttacking = false;
@@ -128,19 +130,16 @@ public class PlayerAnimations : AnimatorBrain
     #endregion
     private void CheckMovement()
     {
-        if (!playerMovement.grounded && !playerMovement.isDoubleJumping)
-        {
+        if (!playerMovement.grounded && !playerMovement.isDoubleJumping) 
             Play(Animations.JUMP, false, false);
-
-        }
-        else if (playerMovement.isDoubleJumping && playerMovement.rb.velocity.y >= 0) Play(Animations.DOUBLE_JUMP, false, false);
+        else if (playerMovement.isDoubleJumping && playerMovement.rb.velocity.y >= 0) 
+            Play(Animations.DOUBLE_JUMP, false, false);
         else if (playerMovement.rb.velocity.y < -0.2f) 
-        {
             Play(Animations.FALL, false, false);
-
-        } 
-        else if (playerMovement.movement != Vector2.zero) Play(Animations.RUN, false, false);
-        else  Play(Animations.IDLE, false, false);
+        else if (playerMovement.movement != Vector2.zero) 
+            Play(Animations.RUN, false, false);
+        else  
+            Play(Animations.IDLE, false, false);
     }
     private void DefaultAnimation(int layer)
     {

@@ -13,13 +13,14 @@ public class PlayerAttacks : MonoBehaviour
 
     [Header("Attributes")]
     public KeyCode attackKey = KeyCode.Mouse0;
-    [SerializeField] private float rotationSpeed = 1f;
     [SerializeField] private float attackRange = 5f;
-    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float rotationSpeed = 1f;
+    [SerializeField] private float trackingForceSpeed = 5f;
     [SerializeField] private float stopDistance = 1f;
     [SerializeField] private int attackDamage = 10;
 
     [NonSerialized] public bool isMoving = false;
+    [NonSerialized] public bool hasToMove = false;
     [NonSerialized] public bool isMovingToTarget = false;
 
     private PlayerMovement playerMovement;
@@ -31,12 +32,13 @@ public class PlayerAttacks : MonoBehaviour
     }
     private void Update()
     {
-        if(PlayerAnimations.instance.swordHitBox.enabled)
+        if (PlayerAnimations.instance.swordHitBox.enabled)
             DetectAndTargetEnemy();
+        else closestEnemy = null;
     }
     private void FixedUpdate()
     {
-        if (PlayerAnimations.instance.swordHitBox.enabled)
+        if (hasToMove)
         {
             if (isMovingToTarget && closestEnemy != null)
             {
@@ -44,6 +46,7 @@ public class PlayerAttacks : MonoBehaviour
                 MoveTowardTargetIfNeeded();
             }
             MoveForwards();
+            hasToMove = false;
         }
     }
 
@@ -86,12 +89,15 @@ public class PlayerAttacks : MonoBehaviour
         {
             isMovingToTarget = false;
             closestEnemy = null;
+            playerMovement.StopPlayer(true);
         }
     }
     private void MoveTowardTarget()
     {
         Vector3 direction = (closestEnemy.position - transform.position).normalized;
-        transform.position += moveSpeed * Time.deltaTime * new Vector3(direction.x,0,direction.z);
+        direction.y = 0;
+        playerMovement.rb.AddForce(direction, ForceMode.Impulse);
+        //transform.position += trackingForceSpeed * Time.deltaTime * new Vector3(direction.x,0,direction.z);
     }
     private void RotateTowardsTarget()
     {
@@ -107,12 +113,12 @@ public class PlayerAttacks : MonoBehaviour
         if (isMoving) return;
         isMoving = true;
 
-        playerMovement.rb.AddForce(moveSpeed * 3f * playerVisuals.transform.forward, ForceMode.Impulse);
+        playerMovement.rb.AddForce(trackingForceSpeed * 3f * playerVisuals.transform.forward, ForceMode.Impulse);
     }
     private IEnumerator AttackStopTime()
     {
-        Time.timeScale = .1f;
-        yield return new WaitForSeconds(0.04f);
+        Time.timeScale = 0f;
+        yield return new WaitForSecondsRealtime(0.2f);
         Time.timeScale = 1f;
     }
 
@@ -125,7 +131,7 @@ public class PlayerAttacks : MonoBehaviour
             {
                 StartCoroutine(AttackStopTime());
                 enemy.TakeDamage(attackDamage);
-                enemy.GetComponent<GunEnemy>().GotHit(moveSpeed * 1.75f * playerVisuals.transform.forward);
+                enemy.GetComponent<GunEnemy>().GotHit(trackingForceSpeed * 1.75f * playerVisuals.transform.forward);
             }
         }
         if (other.gameObject.CompareTag("SwordEnemy"))
@@ -133,9 +139,9 @@ public class PlayerAttacks : MonoBehaviour
             EnemyParent enemy = other.gameObject.GetComponent<EnemyParent>();
             if (!enemy.HasBeenHit(PlayerAnimations.instance.hitIndex))
             {
-                StartCoroutine(AttackStopTime());
+                //StartCoroutine(AttackStopTime());
                 enemy.TakeDamage(attackDamage);
-                enemy.GetComponent<SwordEnemy>().GotHit(moveSpeed * 1.75f * playerVisuals.transform.forward);
+                enemy.GetComponent<SwordEnemy>().GotHit(trackingForceSpeed * .75f * playerVisuals.transform.forward);
             }
         }
     }

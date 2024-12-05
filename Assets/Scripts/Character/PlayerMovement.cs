@@ -236,6 +236,15 @@ public class PlayerMovement : MonoBehaviour
             playerStopped = true;
         }
     }
+    public void StopPlayer(bool stopped)
+    {
+        if (stopped)
+        {
+            rb.velocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            playerStopped = true;
+        }
+    }
     private void ResumeMovement()
     {
         if (playerStopped) playerStopped = false;
