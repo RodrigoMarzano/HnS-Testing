@@ -11,18 +11,16 @@ public class GunEnemy : EnemyParent
     private Transform bulletSpawn;
     private Transform gunTransform; 
     private Coroutine gettingHit;
-    private bool hit = true;
-    private float originalSpeed;
-
+    private bool hit = false;
 
     private void Awake()
     {
-        originalSpeed = baseSpeed;
         bulletSpawn = transform.Find("Gun/ShootingPoint");
         gunTransform = GetComponentInChildren<Transform>();
     }
     private void FixedUpdate()
     {
+        if(!hit)
         MovementConditions();
     }
     private void MovementConditions()
@@ -99,8 +97,6 @@ public class GunEnemy : EnemyParent
     {
         if (IsBeeingHit())
         {
-            baseSpeed = 0f;
-            alreadyAttacked = true;
             StartCoroutine(ApplyStagger(_force));
         }
     }
@@ -116,9 +112,9 @@ public class GunEnemy : EnemyParent
     private IEnumerator ResetHitTimer()
     {
         hit = true;
-        yield return new WaitForSeconds(1f);
-        baseSpeed = originalSpeed;
-        alreadyAttacked = false;
+        agent.isStopped = true;
+        yield return new WaitForSeconds(1.5f);
+        agent.isStopped = false;
         hit = false;
         gettingHit = null;
     }

@@ -5,7 +5,13 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     private int dmg;
-
+    private float time = 0f;
+    private void Update()
+    {
+        time += Time.deltaTime;
+        if (time > 5f)
+            Destroy(gameObject);
+    }
     public void ModdifyDamage(int _dmg)
     {
         dmg = _dmg;

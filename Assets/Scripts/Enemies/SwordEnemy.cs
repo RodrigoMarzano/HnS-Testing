@@ -10,19 +10,18 @@ public class SwordEnemy : EnemyParent
     [SerializeField]private Collider sword;
 
     private Coroutine gettingHit;
-    private bool hit = true;
-    private float originalSpeed;
+    private bool hit = false, playerDamaged = false;
     private Animator anim;
 
     private void Awake()
     {
         anim = GetComponentInChildren<Animator>();
-        originalSpeed = baseSpeed;
         sword.enabled = false;
     }
     private void FixedUpdate()
     {
-        //MovementConditions();
+        if(!hit)
+        MovementConditions();
     }
     private void MovementConditions()
     {
@@ -90,13 +89,12 @@ public class SwordEnemy : EnemyParent
         sword.enabled = true;
         yield return new WaitForSeconds(time);
         sword.enabled = false;
+        playerDamaged = false;
     }
     public void GotHit(Vector3 _force)
     {
         if (IsBeeingHit())
         {
-            baseSpeed = 0f;
-            alreadyAttacked = true;
             StartCoroutine(ApplyStagger(_force));
         }
     }
@@ -112,9 +110,9 @@ public class SwordEnemy : EnemyParent
     private IEnumerator ResetHitTimer()
     {
         hit = true;
-        yield return new WaitForSeconds(1f);
-        baseSpeed = originalSpeed;
-        alreadyAttacked = false;
+        agent.isStopped = true;
+        yield return new WaitForSeconds(1.5f);
+        agent.isStopped = false;
         hit = false;
         gettingHit = null;
     }
@@ -133,10 +131,11 @@ public class SwordEnemy : EnemyParent
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("PlayerVisuals"))
+        if (other.gameObject.CompareTag("PlayerVisuals") && !playerDamaged)
         {
             other.gameObject.GetComponentInParent<PlayerAnimations>().PlayHurtAnimation();
             other.gameObject.GetComponentInParent<PlayerHealth>().LoseHealth(attackDamage);
+            playerDamaged = true;
         }
     }
 }

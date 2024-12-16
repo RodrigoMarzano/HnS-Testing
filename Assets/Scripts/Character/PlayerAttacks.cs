@@ -117,7 +117,7 @@ public class PlayerAttacks : MonoBehaviour
     }
     private IEnumerator AttackStopTime()
     {
-        Time.timeScale = 0f;
+        Time.timeScale = .5f;
         yield return new WaitForSecondsRealtime(0.2f);
         Time.timeScale = 1f;
     }
@@ -129,9 +129,10 @@ public class PlayerAttacks : MonoBehaviour
             EnemyParent enemy = other.gameObject.GetComponent<EnemyParent>();
             if (!enemy.HasBeenHit(PlayerAnimations.instance.hitIndex))
             {
-                StartCoroutine(AttackStopTime());
+                //StartCoroutine(AttackStopTime());
                 enemy.TakeDamage(attackDamage);
-                enemy.GetComponent<GunEnemy>().GotHit(trackingForceSpeed * 1.75f * playerVisuals.transform.forward);
+                if (!enemy.isDead)
+                    enemy.GetComponent<GunEnemy>().GotHit(trackingForceSpeed * .5f * playerVisuals.transform.forward);
             }
         }
         if (other.gameObject.CompareTag("SwordEnemy"))
@@ -141,7 +142,8 @@ public class PlayerAttacks : MonoBehaviour
             {
                 //StartCoroutine(AttackStopTime());
                 enemy.TakeDamage(attackDamage);
-                enemy.GetComponent<SwordEnemy>().GotHit(trackingForceSpeed * .75f * playerVisuals.transform.forward);
+                if (!enemy.isDead)
+                    enemy.GetComponent<SwordEnemy>().GotHit(trackingForceSpeed * .5f * playerVisuals.transform.forward);
             }
         }
     }

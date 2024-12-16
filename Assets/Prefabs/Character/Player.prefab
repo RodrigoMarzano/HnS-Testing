@@ -371,8 +371,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4, y: 0.1, z: 1.2}
-  m_Center: {x: 0, y: 0, z: -0.4}
+  m_Size: {x: 0.6, y: 0.3, z: 1.5}
+  m_Center: {x: 0, y: 0, z: -0.5}
 --- !u!1 &1880111705560282373
 GameObject:
   m_ObjectHideFlags: 0
@@ -2022,7 +2022,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!114 &265544482626967450
@@ -2067,7 +2067,11 @@ MonoBehaviour:
   anim: {fileID: 0}
   comboResetTime: 2
   postComboCooldown: 0.5
+  attackAnimationCancelTime: 0.75
+  camHorizontalDampingDuringAttack: 1
+  camVerticalDampingDuringAttack: 1
   notAttacking: 1
+  dontMove: 0
   hitIndex: 0
   swordHitBox: {fileID: 0}
 --- !u!114 &2281178942856036172
@@ -2087,9 +2091,9 @@ MonoBehaviour:
     m_Bits: 256
   playerVisuals: {fileID: 6016408391717731931}
   attackKey: 323
-  rotationSpeed: 90
   attackRange: 3
-  moveSpeed: 5
+  rotationSpeed: 90
+  trackingForceSpeed: 5
   stopDistance: 2
   attackDamage: 10
 --- !u!114 &2833371706872886929

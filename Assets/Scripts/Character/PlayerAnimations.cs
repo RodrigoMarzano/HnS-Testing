@@ -1,23 +1,29 @@
+using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using static Cinemachine.CinemachineFreeLook;
 
 public class PlayerAnimations : AnimatorBrain
 {
     [Header("Attributes")]
     [SerializeField] private float comboResetTime = 2f;
     [SerializeField] private float postComboCooldown = 1f;
+    [Range(0f,1f)]
+    [SerializeField] private float attackAnimationCancelTime = 0.75f;
+    [Range(0f, 5f)]
+    [SerializeField] private float camDampingDuringAttack = 2f;
 
     public static PlayerAnimations instance;
-    [HideInInspector] public bool notAttacking;
+    [HideInInspector] public bool notAttacking, dontMove = false;
     [HideInInspector] public int hitIndex = 0;
     [HideInInspector] public BoxCollider swordHitBox;
 
     private PlayerMovement playerMovement;
+    private CinemachineFreeLook cam;
     private int comboStep = 0;
-    private bool bufferedInput = false;
-    private bool comboOnCooldown = false;
+    private bool bufferedInput = false, comboOnCooldown = false, canUnDamp = false;
     private float lastAttackTime;
     private readonly Animations[] deathAnimations = {
         Animations.DEATH_1,
@@ -36,10 +42,12 @@ public class PlayerAnimations : AnimatorBrain
         Animations.ATK_LIGHT_4,
         Animations.ATK_LIGHT_5
     };
+
     private void Awake()
     {
         instance = this;
         playerMovement = GetComponent<PlayerMovement>();
+        cam = GameObject.Find("Third Person Camera").GetComponent<CinemachineFreeLook>();
         swordHitBox = GameObject.FindGameObjectWithTag("Blade").GetComponent<BoxCollider>();
         swordHitBox.enabled = false;
     }
@@ -51,10 +59,11 @@ public class PlayerAnimations : AnimatorBrain
     {
         CheckAttack();
         CheckMovement();
-        if (!IsAttacking())
-            swordHitBox.enabled = false;
-        else 
+        MovementHandler();
+        if (IsAttacking())
             swordHitBox.enabled = true;
+        else 
+            swordHitBox.enabled = false;
         //DisplayDebug();
     }
 
@@ -72,13 +81,14 @@ public class PlayerAnimations : AnimatorBrain
     {
         ComboReset();
 
-        if (Input.GetKeyDown(KeyCode.Mouse0) && !comboOnCooldown)
+        if (Input.GetKeyDown(KeyCode.Mouse0) && !comboOnCooldown && !GameManager.instance.paused)
         {
             bufferedInput = true;
         }
 
         if (bufferedInput && CanAdvanceCombo())
         {
+            DampCam();
             bufferedInput = false;
             ComboHandler();
         }
@@ -88,18 +98,92 @@ public class PlayerAnimations : AnimatorBrain
         foreach (var attackAnimation in attackAnimations)
         {
             AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(0);
-            if (stateInfo.shortNameHash == animations[(int)attackAnimation] && stateInfo.normalizedTime <= 0.75f)
+            if (stateInfo.shortNameHash == animations[(int)attackAnimation] && stateInfo.normalizedTime <= 1f)
             {
+                DampCam();
+                canUnDamp = true;
                 return true; 
             }
         }
+        UnDampCam(ref canUnDamp);
         return false;
+    }
+    private void MovementHandler()
+    {
+        foreach (var attackAnimation in attackAnimations)
+        {
+            AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(0);
+            if (stateInfo.shortNameHash == animations[(int)attackAnimation] && stateInfo.normalizedTime <= attackAnimationCancelTime)
+            {
+                dontMove = true;
+                return;
+            }
+            else
+            {
+                dontMove = false;
+            }
+        }
+    }
+    private void DampCam()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            CinemachineComposer composer = cam.GetRig(i).GetCinemachineComponent<CinemachineComposer>();
+            composer.m_HorizontalDamping = camDampingDuringAttack;
+            composer.m_VerticalDamping = camDampingDuringAttack;
+            CinemachineOrbitalTransposer orbital = cam.GetRig(i).GetCinemachineComponent<CinemachineOrbitalTransposer>();
+            orbital.m_XDamping = camDampingDuringAttack;
+            orbital.m_YDamping = camDampingDuringAttack;
+            orbital.m_ZDamping = camDampingDuringAttack;
+        }
+    }
+    private void UnDampCam(ref bool proceed)
+    {
+        if (!proceed) return;
+        proceed = false;
+        StartCoroutine(TransitionCameraDamping(.5f));
+    }
+    private IEnumerator TransitionCameraDamping(float duration)
+    {
+        float elapsedTime = 0f;
+        CinemachineComposer composer;
+        CinemachineOrbitalTransposer orbital;
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            float t = elapsedTime / duration;
+            float currentDamping = Mathf.Lerp(camDampingDuringAttack, 0f, t);
+
+            for (int i = 0; i < 3; i++)
+            {
+                composer = cam.GetRig(i).GetCinemachineComponent<CinemachineComposer>();
+                composer.m_HorizontalDamping = currentDamping;
+                composer.m_VerticalDamping = currentDamping;
+                orbital = cam.GetRig(i).GetCinemachineComponent<CinemachineOrbitalTransposer>();
+                orbital.m_XDamping = currentDamping;
+                orbital.m_YDamping = currentDamping;
+                orbital.m_ZDamping = currentDamping;
+            }
+            yield return null;
+        }
+
+        for (int i = 0; i < 3; i++)
+        {
+            composer = cam.GetRig(i).GetCinemachineComponent<CinemachineComposer>();
+            composer.m_HorizontalDamping = 0;
+            composer.m_VerticalDamping = 0;
+            orbital = cam.GetRig(i).GetCinemachineComponent<CinemachineOrbitalTransposer>();
+            orbital.m_XDamping = 0;
+            orbital.m_YDamping = 0;
+            orbital.m_ZDamping = 0;
+        }
     }
     #region Combos Code
     public bool CanAdvanceCombo()
     {
         var stateInfo = anim.GetCurrentAnimatorStateInfo(0);
-        return notAttacking || (stateInfo.normalizedTime >= 0.75f && stateInfo.IsName(attackAnimations[comboStep - 1].ToString()));
+        return notAttacking || (stateInfo.normalizedTime >= attackAnimationCancelTime && stateInfo.IsName(attackAnimations[comboStep - 1].ToString()));
     }
     private void ComboHandler()
     {

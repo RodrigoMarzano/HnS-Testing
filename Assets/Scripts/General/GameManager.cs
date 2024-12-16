@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.Burst;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,15 +13,18 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject defeatMenu;
     [SerializeField] private GameObject winMenu;
     [SerializeField] private GameObject pauseMenu;
-    [SerializeField] private LayerMask bullets;
+    [SerializeField] private GameObject debugMenu;
 
+    private TextMeshProUGUI text;
     public static GameManager instance;
     public KeyCode resetKey = KeyCode.R;
     public KeyCode pauseKey = KeyCode.Escape;
+    public KeyCode debugKey = KeyCode.P;
+    
+    [NonSerialized]public bool paused = false;
+    [NonSerialized]public bool debugOpened = false;
     
     internal bool defeated;
-    private bool godMode = false;
-    private bool paused = false;
     private int winCondition = 0;
 
     private void Awake()
@@ -28,11 +33,14 @@ public class GameManager : MonoBehaviour
         defeated = false;
         DisableCursor();
         ResumeTime();
+        text = GameObject.Find("Debug Text").GetComponent<TextMeshProUGUI>();
+        debugMenu.SetActive(false);
     }
     private void Update()
     {
-        GodMode();
         Inputs();
+        if(debugOpened)
+        text.text = "Sword Hit Box " + PlayerAnimations.instance.swordHitBox.enabled;
     }
 
     private void Inputs()
@@ -42,6 +50,10 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(pauseKey) && !defeated)
         {
             PauseMenu();
+        }
+        if (Input.GetKeyDown(debugKey))
+        {
+            DebugMenu();
         }
     }
     public void PauseMenu()
@@ -59,6 +71,19 @@ public class GameManager : MonoBehaviour
             DisableCursor();
             pauseMenu.SetActive(false);
             paused = false;
+        }
+    }
+    public void DebugMenu()
+    {
+        if (!debugOpened)
+        {
+            debugMenu.SetActive(true);
+            debugOpened = true;
+        }
+        else if (debugOpened)
+        {
+            debugMenu.SetActive(false);
+            debugOpened = false;
         }
     }
     public void DisableCursor()
@@ -108,21 +133,5 @@ public class GameManager : MonoBehaviour
     public void ResumeTime()
     {
         Time.timeScale = 1f;
-    }
-    private void GodMode()
-    {
-        if (Input.GetKeyDown(KeyCode.I))
-        {
-            if (!godMode)
-            {
-                GameObject.Find("Player").GetComponentInChildren<BoxCollider>().excludeLayers = bullets;
-                godMode = true;
-            }
-            else if (godMode)
-            {
-                GameObject.Find("Player").GetComponentInChildren<BoxCollider>().excludeLayers = 0;
-                godMode = false;
-            }
-        }
     }
 }

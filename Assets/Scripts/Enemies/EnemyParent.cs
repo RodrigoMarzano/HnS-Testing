@@ -20,9 +20,13 @@ public abstract class EnemyParent : MonoBehaviour
     public float timeBetweenAttacks;
 
     [Header("Speed Factors")]
+    [Range(0f,1f)]
     public float patrolSpeedFactor = 0.3f;
+    [Range(0f, 1f)]
     public float chaseSpeedFactor = 1f;
+    [Range(0f, 1f)]
     public float attackSpeedFactor = 0.8f;
+    [Range(0f, 1f)]
     public float fleeSpeedFactor = 0.6f;
 
     [Header("Range Attributes")]
@@ -34,8 +38,7 @@ public abstract class EnemyParent : MonoBehaviour
 
     [NonSerialized] public GameObject player;
     [NonSerialized] public Vector3 walkPoint;
-    [NonSerialized] public bool alreadyAttacked = false;
-    [NonSerialized] public bool walkPointSet;
+    [NonSerialized] public bool alreadyAttacked = false, walkPointSet, isDead = false;
     [NonSerialized] public bool playerInSightRange, playerInAttackRange, playerIsInFleeRange;
     [NonSerialized] public int hitIndex;
     [NonSerialized] public float timer;
@@ -54,11 +57,10 @@ public abstract class EnemyParent : MonoBehaviour
     {
         health -= dmg;
         if (health <= 0)
-            DestroyEnemy();
-    }
-    public void DestroyEnemy()
-    {
-        Destroy(gameObject);
+        {
+            isDead = true;
+            Destroy(gameObject);
+        }
     }
     public bool HasBeenHit(int _hitIndex)
     {

@@ -76,7 +76,7 @@ public class PlayerMovement : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        if (!playerDied && !PlayerAnimations.instance.swordHitBox.enabled)
+        if (!playerDied && !PlayerAnimations.instance.dontMove)
         {
             ResumeMovement();
             MovePlayer();
