@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Drawing;
 using TMPro;
 using Unity.Burst;
 using Unity.VisualScripting;
@@ -15,7 +16,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private GameObject debugMenu;
 
-    private TextMeshProUGUI text;
+    private TextMeshProUGUI hitBoxText;
+    private TextMeshProUGUI comboText;
     public static GameManager instance;
     public KeyCode resetKey = KeyCode.R;
     public KeyCode pauseKey = KeyCode.Escape;
@@ -33,14 +35,21 @@ public class GameManager : MonoBehaviour
         defeated = false;
         DisableCursor();
         ResumeTime();
-        text = GameObject.Find("Debug Text").GetComponent<TextMeshProUGUI>();
+        hitBoxText = GameObject.Find("HitBox Text").GetComponent<TextMeshProUGUI>();
+        comboText = GameObject.Find("Combo Text").GetComponent<TextMeshProUGUI>();
         debugMenu.SetActive(false);
     }
     private void Update()
     {
         Inputs();
-        if(debugOpened)
-        text.text = "Sword Hit Box " + PlayerAnimations.instance.swordHitBox.enabled;
+        if (debugOpened)
+        {
+            hitBoxText.text = "Sword Hit Box " + PlayerAnimations.instance.swordHitBox.enabled;
+            comboText.text = "combo Step " + PlayerAnimations.instance.comboStep
+                           + "\n not Attacking " + PlayerAnimations.instance.notAttacking
+                           + "\n buffered Input " + PlayerAnimations.instance.bufferedInput
+                           + "\n combo on cooldown " + PlayerAnimations.instance.comboOnCooldown;
+        }
     }
 
     private void Inputs()

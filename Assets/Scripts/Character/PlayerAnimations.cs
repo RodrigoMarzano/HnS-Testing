@@ -13,17 +13,18 @@ public class PlayerAnimations : AnimatorBrain
     [Range(0f,1f)]
     [SerializeField] private float attackAnimationCancelTime = 0.75f;
     [Range(0f, 5f)]
-    [SerializeField] private float camDampingDuringAttack = 2f;
+    [SerializeField] private float camDampingDuringAttack = 1f;
 
     public static PlayerAnimations instance;
     [HideInInspector] public bool notAttacking, dontMove = false;
     [HideInInspector] public int hitIndex = 0;
     [HideInInspector] public BoxCollider swordHitBox;
+    [HideInInspector] public bool bufferedInput = false, comboOnCooldown = false;
+    [HideInInspector] public int comboStep = 0;
 
     private PlayerMovement playerMovement;
     private CinemachineFreeLook cam;
-    private int comboStep = 0;
-    private bool bufferedInput = false, comboOnCooldown = false, canUnDamp = false;
+    private bool canUnDamp = false, isOnCombo = false;
     private float lastAttackTime;
     private readonly Animations[] deathAnimations = {
         Animations.DEATH_1,
@@ -93,6 +94,7 @@ public class PlayerAnimations : AnimatorBrain
             ComboHandler();
         }
     }
+    #region Movement And Camera
     private bool IsAttacking()
     {
         foreach (var attackAnimation in attackAnimations)
@@ -179,6 +181,7 @@ public class PlayerAnimations : AnimatorBrain
             orbital.m_ZDamping = 0;
         }
     }
+    #endregion
     #region Combos Code
     public bool CanAdvanceCombo()
     {
@@ -193,16 +196,30 @@ public class PlayerAnimations : AnimatorBrain
         Play(attackAnimations[comboStep - 1], true, false);
         hitIndex++;
         notAttacking = false;
+        isOnCombo = true;
         GetComponent<PlayerAttacks>().isMoving = false;
     }
     private void ComboReset()
     {
-        if (Time.time - lastAttackTime > comboResetTime || comboStep >= attackAnimations.Length)
-        {
-            StartCoroutine(ResetComboAfterDelay());
+        if(isOnCombo){
+            if (comboStep >= attackAnimations.Length)
+            {
+                StartCoroutine(ResetComboAfterLastAttack());
+                isOnCombo = false;
+            } 
+            else if (Time.time - lastAttackTime > comboResetTime)
+            {
+                ResetComboAfterDelay();
+                isOnCombo = false;
+            } 
         }
     }
-    private IEnumerator ResetComboAfterDelay()
+    private void ResetComboAfterDelay()
+    {
+        comboStep = 0;
+        notAttacking = true;
+    }
+    private IEnumerator ResetComboAfterLastAttack()
     {
         yield return new WaitForSeconds(0.1f);
         comboStep = 0;
