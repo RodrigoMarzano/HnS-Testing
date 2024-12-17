@@ -18,24 +18,16 @@ public class SwordEnemy : EnemyParent
         anim = GetComponentInChildren<Animator>();
         sword.enabled = false;
     }
-    private void Update()
-    {
-        //if (!hit)
-        //MovementConditions();
-    }
     private void FixedUpdate()
     {
-        //if(!hit)
-        //MovementConditions();
+        if(!hit)
+        MovementConditions();
     }
     private void MovementConditions()
     {
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, playerLayer);
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, playerLayer);
         playerIsInFleeRange = Physics.CheckSphere(transform.position, fleeRange, playerLayer);
-    }
-    private void MoveEnemy()
-    {
         if (!playerInSightRange && !playerInAttackRange) Patroling();
         else if (playerInSightRange && !playerInAttackRange) ChasePlayer();
         else if (playerInSightRange && playerInAttackRange && !playerIsInFleeRange) AttackPlayer();

@@ -2068,12 +2068,14 @@ MonoBehaviour:
   comboResetTime: 2
   postComboCooldown: 0.5
   attackAnimationCancelTime: 0.75
-  camHorizontalDampingDuringAttack: 1
-  camVerticalDampingDuringAttack: 1
+  camDampingDuringAttack: 0.5
   notAttacking: 1
   dontMove: 0
   hitIndex: 0
   swordHitBox: {fileID: 0}
+  bufferedInput: 0
+  comboOnCooldown: 0
+  comboStep: 0
 --- !u!114 &2281178942856036172
 MonoBehaviour:
   m_ObjectHideFlags: 0
